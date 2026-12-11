@@ -1,0 +1,835 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{lmodern}
+\usepackage[left=3cm,right=2cm,top=2.5cm,bottom=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{array,booktabs,needspace}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit}
+\usepackage[hidelinks,unicode]{hyperref}
+\usepackage{url}
+
+\definecolor{ReportNavy}{HTML}{2F78A5}
+\definecolor{ReportBlue}{HTML}{4A91B6}
+\definecolor{ReportTeal}{HTML}{65A9C8}
+\definecolor{ReportRule}{HTML}{CDE4EF}
+
+\setstretch{1.25}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{\textcolor{ReportNavy}{Mục lục}}
+\renewcommand{\listfigurename}{\textcolor{ReportNavy}{Danh mục hình}}
+\renewcommand{\listtablename}{\textcolor{ReportNavy}{Danh mục bảng}}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\addto\captionsvietnamese{\renewcommand{\refname}{Tài liệu tham khảo}}
+\renewcommand{\arraystretch}{1.25}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=3pt}
+\setlist[description]{leftmargin=0pt,itemsep=3pt,font=\normalfont\bfseries}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\captionsetup[table]{position=top}
+\captionsetup[longtable]{skip=6pt}
+
+% Cột căn trái cho bảng
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\titleformat{\section}
+  {\color{ReportNavy}\normalfont\bfseries\Large}
+  {\textcolor{ReportTeal}{\thesection.}}{0.5em}{}
+  [\vspace{1pt}{\color{ReportRule}\titlerule}]
+\titleformat{\subsection}
+  {\color{ReportBlue}\normalfont\bfseries\large}
+  {\textcolor{ReportTeal}{\thesubsection.}}{0.5em}{}
+\titleformat{\subsubsection}
+  {\color{ReportBlue}\normalfont\bfseries\normalsize}
+  {\textcolor{ReportTeal}{\thesubsubsection.}}{0.5em}{}
+\titlespacing*{\section}{0pt}{15pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+
+% Thiết lập màu
+\definecolor{lightgreen}{RGB}{220,245,235}
+\definecolor{mymidgreen}{RGB}{0,130,0}
+
+% Thiết lập kích thước header và khoảng cách
+\setlength{\headheight}{40pt}
+\setlength{\headsep}{20pt}
+\setlength{\footskip}{20pt}
+
+% Thiết lập header/footer
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{%
+  \vspace{-0.1cm}%
+  \includegraphics[height=1.2cm]{image/bk_name_en.png}%
+}
+\fancyfoot[C]{\thepage}
+
+\lstdefinestyle{reportcode}{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=false,
+  frame=single,
+  backgroundcolor=\color{black!4},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  numbersep=6pt,
+  tabsize=4,
+  showstringspaces=false,
+  keepspaces=true,
+  columns=fullflexible,
+  captionpos=b,
+  xleftmargin=0.6em,
+  framexleftmargin=0.4em,
+  rulecolor=\color{black!35}
+}
+\lstset{style=reportcode}
+\urlstyle{tt}
+\hypersetup{
+  pdftitle={Mini Software Engineering Project - Smart Event Reminder System (SERS)},
+  pdfauthor={Võ Lưu Thiên Phú; Trần Minh Thuật; Trần Quốc Trung},
+  pdfsubject={Công nghệ phần mềm - Mini Software Engineering Project},
+  pdfkeywords={SERS, Scrum, UML, Layered Architecture, Clean Code, Testing, Software Engineering}
+}
+
+% =========================================================
+% PROJECT INFORMATION
+% =========================================================
+\newcommand{\projectname}{Hệ thống nhắc nhở sự kiện thông minh -- Smart Event Reminder System (SERS)}
+\DeclareRobustCommand{\code}[1]{\begingroup\ttfamily\def\_{\textunderscore\allowbreak}#1\endgroup}
+
+% Chèn ảnh nếu file tồn tại, nếu chưa có thì hiện khung giữ chỗ
+\newcommand{\safeimg}[1]{%
+  \IfFileExists{#1}{%
+    \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{#1}%
+  }{%
+    \fbox{\parbox{0.9\textwidth}{\centering\vspace{2.5cm}Chèn ảnh: \texttt{#1}\vspace{2.5cm}}}%
+  }%
+}
+
+\tikzset{
+  flow/.style={-{Latex[length=2mm]},thick},
+  event/.style={-{Latex[length=2mm]},thick,dashed}
+}
+
+\begin{document}
+
+% =========================================================
+% COVER PAGE
+% =========================================================
+\begin{titlepage}
+   \begin{tikzpicture}[remember picture,overlay,inner sep=0,outer sep=0]
+     \draw[blue!70!black, line width=3pt]
+       ([xshift=1.2cm, yshift=-1.2cm]current page.north west)
+       rectangle
+       ([xshift=-1.2cm, yshift=1.2cm]current page.south east);
+     \draw[blue!70!black, line width=0.6pt]
+       ([xshift=1.45cm, yshift=-1.45cm]current page.north west)
+       rectangle
+       ([xshift=-1.45cm, yshift=1.45cm]current page.south east);
+     \draw[blue!70!black, line width=0.6pt]
+       ([xshift=1.55cm, yshift=-1.55cm]current page.north west)
+       rectangle
+       ([xshift=-1.55cm, yshift=1.55cm]current page.south east);
+   \end{tikzpicture}
+
+    \begin{center}
+        \vspace*{0.8cm}
+        \large{\textbf{ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH}}\\
+        \textbf{TRƯỜNG ĐẠI HỌC BÁCH KHOA}\\
+        \vspace{1cm}
+        \includegraphics[width=3.5cm]{image/logoBK.png}\\[1cm]
+
+        \Large \textbf{\textcolor{blue}{CÔNG NGHỆ PHẦN MỀM (CO3001)}}\\[0.5cm]
+        \normalsize \textbf{MINI SOFTWARE ENGINEERING PROJECT\\[0.15cm]
+        SMART EVENT REMINDER SYSTEM (SERS)}\\[0.3cm]
+        \textbf{BÁO CÁO QUY TRÌNH, KIẾN TRÚC, CÀI ĐẶT \& KIỂM THỬ}\\
+        \vspace{1.5cm}
+
+        \textbf{Giảng viên hướng dẫn: [Điền tên Giảng viên]}\\[2cm]
+
+        \begin{tabular}{|p{5.5cm}|c|}
+            \hline
+            \textbf{Sinh viên thực hiện} & \textbf{MSSV}\\
+            \hline
+            Trần Minh Thuật & 2413393\\
+            \hline
+            Trần Quốc Trung & 2413715\\
+            \hline
+            Võ Lưu Thiên Phú & 2412693 \\
+            \hline
+        \end{tabular}\\[1.5cm]
+
+        \small \textbf{TP. Hồ Chí Minh, tháng 12 năm 2026}
+    \end{center}
+\end{titlepage}
+
+% =========================================================
+% FRONT MATTER
+% =========================================================
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoftables
+\clearpage
+\listoffigures
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% =========================================================
+% 1. SYSTEM DESCRIPTION
+% =========================================================
+\section{Mô tả hệ thống (System Description)}
+
+\subsection{Bối cảnh và mục tiêu}
+
+\textbf{Hệ thống nhắc nhở sự kiện thông minh -- Smart Event Reminder System (SERS)} là một ứng dụng phần mềm gọn nhẹ cho phép cá nhân và nhóm nhỏ quản lý lịch sự kiện và nhận thông báo nhắc nhở tự động trước khi sự kiện diễn ra. Trong thực tế học tập và làm việc, người dùng thường bỏ lỡ cuộc họp, hạn nộp bài hoặc lịch hẹn do thông tin nằm rải rác và thiếu cơ chế nhắc nhở linh hoạt theo thời gian định trước.
+
+Mục tiêu của dự án là áp dụng trọn vẹn quy trình Công nghệ Phần mềm (Software Engineering) cho một hệ thống quy mô nhỏ với 5 trọng tâm: (1) phương pháp Agile Scrum và User Stories; (2) mô hình hóa hệ thống bằng các sơ đồ UML chuẩn (Sequence, State, Class); (3) lựa chọn và biện luận kiến trúc phần mềm; (4) chất lượng mã nguồn, kiểm tra chéo (code inspection) và tái cấu trúc (refactoring); (5) kiểm thử tự động và đúc kết cải tiến quy trình.
+
+\subsection{Chức năng chính và phạm vi dự án}
+
+\begin{itemize}
+  \item \textbf{Quản lý vòng đời sự kiện:} Tạo mới, xem danh sách, chỉnh sửa, hủy và xóa sự kiện.
+  \item \textbf{Thông tin chi tiết sự kiện:} Lưu trữ tiêu đề (\code{title}), mô tả (\code{description}), ngày (\code{date}), giờ (\code{time}), địa điểm tùy chọn (\code{location}) và thời gian nhắc trước (\code{reminder\_minutes\_before}).
+  \item \textbf{Nhắc nhở tự động:} Tính toán thời điểm kích hoạt (\code{trigger\_time}) và gửi thông báo đúng hạn trước khi sự kiện bắt đầu, bảo đảm không gửi trùng lặp. Bộ lập lịch nền (\code{BackgroundReminderWorker}) tự quét lịch nhắc định kỳ (mặc định 30 giây) mà không cần thao tác thủ công.
+  \item \textbf{Nhật ký thông báo (Audit Log):} Mỗi lần gửi nhắc nhở tới từng người nhận đều được ghi vào bảng \code{notification\_log} trong SQLite để Admin tra cứu và xử lý sự cố nhắc nhở bị bỏ lỡ.
+  \item \textbf{Chia sẻ và mời tham gia (Tùy chọn):} Cho phép mời người dùng khác qua email để tất cả người tham gia cùng nhận thông báo nhắc nhở.
+  \item \textbf{Phạm vi triển khai:} Dù đề bài chỉ yêu cầu mức thiết kế khái niệm, nhóm đã xây dựng một bản cài đặt tham chiếu hoàn chỉnh bằng Python 3.12 thuần (thư viện chuẩn, lưu trữ SQLite, giao diện CLI và Web UI/REST API đầy đủ thao tác tạo/sửa/mời/hoàn tất/hủy/xóa) cùng bộ kiểm thử tự động \code{unittest} (23/23 test đạt) nhằm kiểm chứng thực tế mọi sơ đồ và yêu cầu thiết kế.
+\end{itemize}
+
+\subsection{Các bên liên quan (Stakeholders)}
+
+Bảng~\ref{tab:stakeholders} liệt kê đầy đủ 5 nhóm bên liên quan của hệ thống SERS cùng vai trò và mối quan tâm chính.
+
+\begin{table}[H]
+\centering
+\caption{Danh sách và mô tả các bên liên quan (Stakeholders)}
+\label{tab:stakeholders}
+\small
+\begin{tabularx}{\textwidth}{@{}P{3.2cm}P{3.4cm}Y@{}}
+\toprule
+\textbf{Bên liên quan} & \textbf{Vai trò} & \textbf{Trách nhiệm và mối quan tâm chính}\\
+\midrule
+\textbf{User} & Người dùng cuối & Tạo, chỉnh sửa, hủy, xóa sự kiện cá nhân/nhóm và nhận nhắc nhở đúng giờ.\\
+\textbf{Admin} & Quản trị viên (Tùy chọn) & Quản lý tài khoản người dùng, giám sát dữ liệu lưu trữ và kiểm tra nhật ký hệ thống.\\
+\textbf{Notification Service} & Dịch vụ thông báo tự động & Quét các lịch nhắc đến hạn và kích hoạt gửi thông báo qua Console, Email hoặc Push.\\
+\textbf{Project Team} & Nhóm thiết kế \& phát triển & Thu thập yêu cầu, lập kế hoạch Scrum, vẽ UML, thiết kế kiến trúc, lập trình và kiểm thử.\\
+\textbf{Instructor} & Giảng viên đánh giá & Đánh giá tính chặt chẽ của quy trình công nghệ phần mềm, tài liệu, sơ đồ và chất lượng mã.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================
+% 2. REQUIREMENTS ENGINEERING
+% =========================================================
+\section{Kỹ nghệ yêu cầu (Requirements Engineering)}
+
+\subsection{Yêu cầu chức năng (Functional Requirements -- FRs)}
+
+Nhóm xác định 10 yêu cầu chức năng (vượt mức tối thiểu 6 FR theo đề bài), được tổng hợp trong Bảng~\ref{tab:frs}. FR9 và FR10 được bổ sung trong Sprint 2 sau buổi Sprint Review, khi nhóm phát hiện US3 và US6 chưa được đáp ứng trọn vẹn.
+
+{\footnotesize
+\begin{longtable}{@{}P{1.2cm}P{3.6cm}P{9.5cm}@{}}
+\caption{Danh sách Yêu cầu chức năng (Functional Requirements)}\label{tab:frs}\\
+\toprule
+\textbf{Mã} & \textbf{Tên yêu cầu} & \textbf{Mô tả chi tiết}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mã} & \textbf{Tên yêu cầu} & \textbf{Mô tả chi tiết}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textbf{FR1} & Tạo sự kiện mới & Người dùng có thể tạo sự kiện với tiêu đề bắt buộc, ngày và giờ trong tương lai, kèm mô tả, địa điểm và thời gian nhắc trước tùy chọn (mặc định 15 phút).\\
+\textbf{FR2} & Kiểm tra dữ liệu đầu vào & Hệ thống từ chối tiêu đề rỗng, sai định dạng ngày/giờ, thời điểm trong quá khứ hoặc thời gian nhắc trước âm/$>7$ ngày và trả thông báo lỗi rõ ràng.\\
+\textbf{FR3} & Xem danh sách sự kiện & Người dùng xem được danh sách sự kiện sắp xếp theo thứ tự thời gian kèm trạng thái (\code{SCHEDULED}, \code{NOTIFIED}, \code{COMPLETED}, \code{CANCELLED}).\\
+\textbf{FR4} & Chỉnh sửa sự kiện & Người dùng cập nhật chi tiết sự kiện đang hoạt động; khi đổi ngày/giờ hoặc thời gian nhắc trước, hệ thống tự động tính lại và đặt lại lịch nhắc.\\
+\textbf{FR5} & Hủy và xóa sự kiện & Người dùng hủy sự kiện (chuyển sang \code{CANCELLED} và xóa lịch nhắc đang chờ) hoặc xóa vĩnh viễn sự kiện khỏi hệ thống.\\
+\textbf{FR6} & Lập lịch \& gửi nhắc nhở & Notification Service tự động gửi thông báo khi thời gian hiện tại đạt \code{event\_datetime - lead\_time}, chuyển trạng thái sang \code{NOTIFIED} và chỉ gửi duy nhất một lần.\\
+\textbf{FR7} & Hoàn tất sự kiện & Sự kiện đã được nhắc nhở có thể chuyển sang trạng thái \code{COMPLETED} sau khi kết thúc để lưu trữ lịch sử.\\
+\textbf{FR8} & Mời người tham gia & Người dùng có thể mời thêm người khác qua email hợp lệ; khi đến hạn, cả chủ sự kiện và người được mời đều nhận được thông báo.\\
+\textbf{FR9} & Nhật ký thông báo & Hệ thống lưu bền vững mỗi thông báo đã gửi (sự kiện, người nhận, kênh, nội dung, thời điểm) và cho phép Admin tra cứu, lọc theo sự kiện qua Web UI, REST API (\code{GET /api/notifications}) hoặc CLI (\code{sers.cli logs}).\\
+\textbf{FR10} & Lập lịch nhắc tự động chạy nền & Một luồng nền (daemon thread) định kỳ kiểm tra lịch nhắc đến hạn với chu kỳ cấu hình được (\code{--interval}, mặc định 30 giây); thao tác ``Check Due Reminders Now'' vẫn được giữ cho mục đích demo.\\
+\end{longtable}
+}
+
+\subsection{Yêu cầu phi chức năng (Non-Functional Requirements -- NFRs)}
+
+\begin{itemize}
+  \item \textbf{NFR1 (Hiệu năng -- Performance):} Thao tác CRUD sự kiện hoàn thành dưới $200\text{ ms}$; thông báo nhắc nhở được gửi trong vòng 1 phút kể từ thời điểm kích hoạt.
+  \item \textbf{NFR2 (Độ tin cậy -- Reliability):} Dữ liệu sự kiện và trạng thái nhắc nhở được lưu bền vững trên SQLite qua các lần khởi động lại; mỗi lịch nhắc được gửi tối đa một lần (idempotent).
+  \item \textbf{NFR3 (Tính khả dụng -- Usability):} Giao diện tạo sự kiện gọn nhẹ ($\le 5$ trường nhập chính), hiển thị thông báo lỗi trực quan ngay khi nhập sai.
+  \item \textbf{NFR4 (Khả năng bảo trì -- Maintainability):} Tách biệt logic nghiệp vụ khỏi giao diện và cơ sở dữ liệu bằng các interface trừu tượng (\code{EventRepository}, \code{NotificationChannel}) để dễ kiểm thử đơn vị và mở rộng.
+  \item \textbf{NFR5 (Toàn vẹn dữ liệu -- Data Integrity):} Máy trạng thái miền nghiệp vụ chặn tuyệt đối các bước chuyển trạng thái không hợp lệ (ví dụ từ \code{CREATED} nhảy thẳng sang \code{COMPLETED}).
+  \item \textbf{NFR6 (Bảo mật -- Security):} Mọi dữ liệu người dùng hiển thị trên Web UI đều được escape HTML để chống tấn công XSS; mọi truy vấn CSDL dùng câu lệnh SQL tham số hóa để chống SQL Injection.
+\end{itemize}
+
+\subsection{User Stories và Tiêu chí chấp nhận (Acceptance Criteria)}
+
+Bảng~\ref{tab:userstories} trình bày 6 User Stories theo đúng chuẩn \emph{``As a [type of user], I want [goal] so that [benefit]''} kèm tiêu chí chấp nhận có thể kiểm chứng.
+
+{\footnotesize
+\begin{longtable}{@{}P{1.0cm}P{6.3cm}P{7.0cm}@{}}
+\caption{User Stories và Acceptance Criteria của hệ thống SERS}\label{tab:userstories}\\
+\toprule
+\textbf{ID} & \textbf{User Story} & \textbf{Acceptance Criteria (Tiêu chí kiểm chứng)}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{User Story} & \textbf{Acceptance Criteria (Tiêu chí kiểm chứng)}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textbf{US1} & \emph{As a} User, \emph{I want} to create an event with title, date, time, and optional location \emph{so that} I can keep track of my schedule in one place. & \textbf{Given} tiêu đề hợp lệ và ngày/giờ tương lai, \textbf{When} lưu, \textbf{Then} sự kiện được lưu ở trạng thái \code{SCHEDULED} và tạo 1 lịch nhắc. Tiêu đề rỗng hoặc ngày quá khứ báo lỗi.\\
+\addlinespace
+\textbf{US2} & \emph{As a} User, \emph{I want} to edit an existing event's time or details \emph{so that} my schedule stays accurate when plans change. & \textbf{Given} sự kiện đang \code{SCHEDULED}, \textbf{When} cập nhật giờ hoặc thời gian nhắc trước, \textbf{Then} thông tin mới được lưu và \code{trigger\_time} được tính lại tương ứng.\\
+\addlinespace
+\textbf{US3} & \emph{As a} User, \emph{I want} to receive an automated reminder before an event starts \emph{so that} I never miss important meetings or deadlines. & \textbf{Given} sự kiện lúc 10:00 (nhắc trước 1 phút), \textbf{When} đồng hồ đạt 09:59, \textbf{Then} thông báo được gửi đúng 1 lần và trạng thái chuyển sang \code{NOTIFIED}.\\
+\addlinespace
+\textbf{US4} & \emph{As a} User, \emph{I want} to cancel or delete an event \emph{so that} I do not receive reminders for cancelled plans. & \textbf{Given} sự kiện đã hủy hoặc xóa, \textbf{When} đến thời điểm nhắc ban đầu, \textbf{Then} không có thông báo nào được gửi đi.\\
+\addlinespace
+\textbf{US5} & \emph{As a} User, \emph{I want} to invite teammates to my event by email \emph{so that} everyone receives the reminder automatically. & \textbf{Given} email hợp lệ được thêm vào sự kiện, \textbf{When} nhắc nhở kích hoạt, \textbf{Then} cả chủ sự kiện và người được mời đều nhận được thông báo.\\
+\addlinespace
+\textbf{US6} & \emph{As an} Admin, \emph{I want} to inspect stored events and system logs \emph{so that} I can verify data integrity and troubleshoot missed alerts. & \textbf{Given} dữ liệu lưu trong SQLite, \textbf{When} khởi động lại ứng dụng và truy vấn, \textbf{Then} toàn bộ sự kiện và lịch sử gửi vẫn nguyên vẹn.\\
+\end{longtable}
+}
+
+\subsection{Phân loại ưu tiên MoSCoW và Ma trận truy vết yêu cầu}
+
+\begin{table}[H]
+\centering
+\caption{Bảng ưu tiên yêu cầu theo phương pháp MoSCoW}
+\label{tab:moscow}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{2.2cm}P{5.4cm}Y@{}}
+\toprule
+\textbf{Mức ưu tiên} & \textbf{Hạng mục} & \textbf{Lý do phân loại}\\
+\midrule
+\textbf{Must Have} & US1 (Tạo sự kiện), US3 (Nhắc nhở tự động), US4 (Hủy/Xóa), FR2 (Kiểm tra đầu vào) & Giá trị cốt lõi của SERS; thiếu bất kỳ mục nào hệ thống không thể vận hành.\\
+\textbf{Should Have} & US2 (Chỉnh sửa \& đặt lại lịch nhắc), FR3 (Danh sách theo thời gian), FR7 (Hoàn tất), FR10 (Lập lịch nền), NFR2 (Lưu SQLite), NFR6 (Bảo mật) & Quan trọng cho trải nghiệm thực tế và vòng đời sự kiện hoàn chỉnh.\\
+\textbf{Could Have} & US5 (Mời người tham gia), US6 + FR9 (Nhật ký thông báo cho Admin), Giao diện Web UI & Gia tăng giá trị cộng tác và tính trực quan khi Sprint còn dư năng lực.\\
+\textbf{Won't Have} & Sự kiện lặp lại chuẩn RRULE, đồng bộ Google/Outlook Calendar, cổng SMS trả phí & Nằm ngoài phạm vi dự án nhỏ nhằm kiểm soát rủi ro tiến độ trước hạn nộp.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Ma trận truy vết yêu cầu (Requirement Traceability Matrix)}
+\label{tab:rtm}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{1.6cm}P{1.2cm}P{3.6cm}P{4.5cm}Y@{}}
+\toprule
+\textbf{FR / NFR} & \textbf{Story} & \textbf{Sơ đồ UML} & \textbf{Mô-đun cài đặt} & \textbf{Ca kiểm thử}\\
+\midrule
+FR1, FR2 & US1 & Sequence, Class & \code{EventService.\allowbreak create\_event} & T1, T2, T4, \code{test\_models}\\
+FR3, FR4 & US2 & State (self-loop), Class & \code{EventService.\allowbreak update\_event} & T5\\
+FR5, FR7 & US4 & State (Cancelled/Completed) & \code{EventService.\allowbreak cancel\_event} & T6, \code{test\_valid\_lifecycle}\\
+FR6, FR10 & US3 & Sequence, State, Class & \code{ReminderScheduler.\allowbreak dispatch}, \code{BackgroundReminderWorker} & T3, T10\\
+FR8 & US5 & Class (\code{add\_invitee}) & \code{EventService.\allowbreak invite\_participant} & T7\\
+NFR2, FR9 & US6 & Architecture, Class & \code{SQLiteEventRepository}, \code{NotificationRecord} & T8, T9\\
+FR1--FR8, NFR6 & US1--US5 & Architecture (Presentation) & \code{sers/server.py} (REST API, Web UI) & T11, \code{test\_web\_ui\_escapes}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================
+% 3. PROCESS MODEL & PLANNING
+% =========================================================
+\section{Mô hình quy trình phát triển và lập kế hoạch (Process Model \& Planning)}
+
+\subsection{Lựa chọn mô hình Scrum và biện luận}
+
+Nhóm lựa chọn mô hình \textbf{Agile Scrum} với hai Sprint ngắn kéo dài \textbf{1 tuần/Sprint} (Sprint 1 tập trung MVP tạo sự kiện và nhắc nhở; Sprint 2 hoàn thiện chỉnh sửa, chia sẻ, kiểm thử và báo cáo).
+
+\textbf{Lý do Scrum phù hợp với dự án và nhóm:}
+\begin{itemize}
+  \item \textbf{Phù hợp quy mô nhóm nhỏ (3--4 sinh viên):} Họp nhanh hàng ngày (Daily Standup 10 phút) và phân công công việc minh bạch giúp giảm thủ tục giấy tờ so với Waterfall.
+  \item \textbf{Giảm thiểu rủi ro kỹ thuật sớm:} Các điểm khó như máy trạng thái vòng đời sự kiện và logic kích hoạt nhắc nhở đúng thời điểm được hiện thực và kiểm thử ngay trong Sprint 1.
+  \item \textbf{Quản lý linh hoạt các tính năng tùy chọn:} Các tính năng mức \emph{Could Have} như mời người tham gia (US5) hoặc Web UI được xếp dưới cùng trong Product Backlog và chỉ kéo vào Sprint 2 sau khi nhóm \emph{Must Have} đạt chuẩn Definition of Done (DoD).
+\end{itemize}
+
+\subsection{Ước lượng nỗ lực bằng Planning Poker (thang 0--21)}
+
+Trong buổi Sprint Planning, cả nhóm sử dụng kỹ thuật \textbf{Planning Poker} theo dãy Fibonacci biến thể (\code{0, 1, 2, 3, 5, 8, 13, 21}) để ước lượng Story Points (SP) phản ánh độ phức tạp, mức độ không chắc chắn và công sức kiểm thử. Mọi hạng mục trên 8 SP đều được chia nhỏ để hoàn thành trọn vẹn trong một Sprint.
+
+\subsection{Product Backlog và Sprint 1 Backlog}
+
+\begin{table}[H]
+\centering
+\caption{Product Backlog của dự án SERS (ước lượng Planning Poker, cập nhật cuối Sprint 2)}
+\label{tab:pbacklog}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{1.5cm}YP{1.7cm}P{1.4cm}P{1.7cm}P{1.5cm}@{}}
+\toprule
+\textbf{PBI ID} & \textbf{Hạng mục / User Story} & \textbf{MoSCoW} & \textbf{Điểm} & \textbf{Sprint} & \textbf{Trạng thái}\\
+\midrule
+PBI-01 & US1: Tạo sự kiện đầy đủ thông tin và kiểm tra đầu vào & Must & 5 SP & Sprint 1 & Done\\
+PBI-02 & Máy trạng thái miền (\code{Created} $\rightarrow$ \code{Scheduled} $\rightarrow$ \code{Notified} $\rightarrow$ \code{Completed/Cancelled}) & Must & 3 SP & Sprint 1 & Done\\
+PBI-03 & US3: \code{ReminderScheduler} \& \code{NotificationService} & Must & 8 SP & Sprint 1 & Done\\
+PBI-04 & US4: Hủy và xóa sự kiện kèm dọn dẹp lịch nhắc & Must & 3 SP & Sprint 1 & Done\\
+PBI-05 & Khung kiểm thử tự động (InMemory + SQLite) & Must & 2 SP & Sprint 1 & Done\\
+PBI-06 & US2: Chỉnh sửa sự kiện và tự động đặt lại lịch nhắc & Should & 5 SP & Sprint 2 & Done\\
+PBI-07 & US5: Mời người tham gia qua email & Could & 3 SP & Sprint 2 & Done\\
+PBI-08 & Giao diện Web UI / REST API và công cụ CLI & Could & 5 SP & Sprint 2 & Done\\
+PBI-09 & Peer Code Inspection, Refactoring \& Báo cáo tổng kết & Must & 5 SP & Sprint 2 & Done\\
+PBI-10 & FR10: Bộ lập lịch nhắc tự động chạy nền (\code{BackgroundReminderWorker}) & Should & 3 SP & Sprint 2 & Done\\
+PBI-11 & US6/FR9: Bảng \code{notification\_log}, API \code{/api/notifications}, lệnh \code{logs} & Could & 3 SP & Sprint 2 & Done\\
+PBI-12 & Hoàn thiện Web UI/REST: Sửa, Mời, Hoàn tất, lọc \& tìm kiếm sự kiện & Should & 3 SP & Sprint 2 & Done\\
+PBI-13 & NFR6: Chống XSS trên Web UI, khóa chống gửi trùng khi chạy song song & Should & 2 SP & Sprint 2 & Done\\
+PBI-14 & Kênh Email SMTP (\code{EmailNotificationChannel}) & Could & 3 SP & Sprint 3 & To Do\\
+PBI-15 & Nhiều mốc nhắc cho một sự kiện, Snooze nhắc nhở & Could & 5 SP & Sprint 3 & To Do\\
+PBI-16 & Sự kiện lặp lại, xuất/nhập file \code{.ics} & Won't (v1) & 8 SP & Sprint 3+ & To Do\\
+PBI-17 & Đăng nhập, xác thực và phân quyền User/Admin & Won't (v1) & 8 SP & Sprint 3+ & To Do\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Sprint 1 Backlog (Tổng năng lực cam kết: 21 Story Points)}
+\label{tab:sbacklog}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{1.4cm}P{1.5cm}YP{2.5cm}P{1.3cm}P{1.4cm}@{}}
+\toprule
+\textbf{Task ID} & \textbf{PBI} & \textbf{Công việc kỹ thuật cụ thể} & \textbf{Vai trò} & \textbf{Nỗ lực} & \textbf{Trạng thái}\\
+\midrule
+T-1.1 & PBI-01 & Xây dựng lớp \code{Event}, \code{User}, \code{Reminder} và \code{validate()} & Architect & 3 SP & Done\\
+T-1.2 & PBI-01 & Cài đặt \code{EventService.create\_event} và bộ phân tích ngày giờ & Lead Dev & 2 SP & Done\\
+T-1.3 & PBI-02 & Cài đặt enum \code{EventStatus} và bảng \code{VALID\_TRANSITIONS} & Architect & 3 SP & Done\\
+T-1.4 & PBI-03 & Xây dựng \code{ReminderScheduler} và interface \code{NotificationChannel} & Lead Dev & 5 SP & Done\\
+T-1.5 & PBI-03 & Hiện thực \code{SQLiteEventRepository} lưu trữ bền vững & Backend Dev & 3 SP & Done\\
+T-1.6 & PBI-04 & Thêm \code{cancel\_event} và \code{delete\_event} xóa nhắc nhở chờ & Backend Dev & 3 SP & Done\\
+T-1.7 & PBI-05 & Viết ca kiểm thử tự động T1--T4 bằng \code{unittest} & QA Lead & 2 SP & Done\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Biểu đồ Burndown Chart (Sprint 1)}
+
+Hình~\ref{fig:burndown} thể hiện tiến độ hoàn thành 21 Story Points của Sprint 1 trong 7 ngày. Ở ngày 1--3, đường thực tế nằm hơi cao hơn đường lý tưởng do nhóm dành thời gian thống nhất sơ đồ State Diagram và xử lý lỗi khóa tệp SQLite trên Windows. Từ ngày 4 trở đi, sau khi lớp Repository ổn định, tốc độ tăng mạnh và hoàn tất 100\% khối lượng công việc vào ngày 7.
+
+\begin{figure}[H]
+\centering
+\safeimg{image/burndown_chart.pdf}
+\caption{Biểu đồ Burndown Chart của Sprint 1 (21 Story Points trong 7 ngày)}
+\label{fig:burndown}
+\end{figure}
+
+% =========================================================
+% 4. SYSTEM MODELING
+% =========================================================
+\section{Mô hình hóa hệ thống (System Modeling)}
+
+Để bảo đảm tính nhất quán giữa phân tích thiết kế và mã nguồn cài đặt, nhóm xây dựng đầy đủ 3 sơ đồ UML 2.5 chuẩn: \textbf{Sequence Diagram}, \textbf{State Machine Diagram} và \textbf{Class Diagram}.
+
+\subsection{Sơ đồ tuần tự (UML Sequence Diagram)}
+
+Hình~\ref{fig:sequence} mô tả luồng tương tác khi người dùng tạo một sự kiện mới. Sau khi \code{EventAPI} chuyển yêu cầu xuống \code{EventService}, hệ thống phân tích chuỗi ngày giờ và gọi \code{Event.validate()}. Khối \code{alt} thể hiện hai nhánh rõ ràng: nếu dữ liệu hợp lệ, sự kiện chuyển sang trạng thái \code{SCHEDULED}, được lưu qua \code{EventRepository} và lập lịch nhắc nhở qua \code{ReminderScheduler}; nếu dữ liệu không hợp lệ (ví dụ tiêu đề rỗng hoặc ngày quá khứ), ngoại lệ \code{ValidationError} được ném ra ngay lập tức mà không ghi dữ liệu rác xuống cơ sở dữ liệu.
+
+\begin{figure}[H]
+\centering
+\safeimg{image/sequence_diagram.pdf}
+\caption{UML Sequence Diagram -- Luồng tạo sự kiện mới và lập lịch nhắc nhở}
+\label{fig:sequence}
+\end{figure}
+
+\subsection{Sơ đồ trạng thái (UML State Machine Diagram)}
+
+Hình~\ref{fig:state} mô hình hóa trọn vẹn vòng đời của đối tượng \code{Event}: bắt đầu tại \code{Created}, chuyển sang \code{Scheduled} sau khi xác thực và lưu thành công; hỗ trợ vòng lặp tự chuyển (\code{update\_event()}) để cập nhật thông tin và tính lại lịch nhắc; khi đồng hồ hệ thống đạt \code{trigger\_time}, hệ thống gửi thông báo và chuyển sang \code{Notified}; sau khi sự kiện kết thúc sẽ chuyển sang \code{Completed}. Từ bất kỳ trạng thái chưa kết thúc nào, lệnh \code{cancel\_event()} sẽ chuyển sự kiện sang \code{Cancelled} và xóa bỏ mọi nhắc nhở đang chờ.
+
+\begin{figure}[H]
+\centering
+\safeimg{image/state_diagram.pdf}
+\caption{UML State Machine Diagram -- Vòng đời trạng thái của sự kiện (Event Lifecycle)}
+\label{fig:state}
+\end{figure}
+
+\subsection{Sơ đồ lớp (UML Class Diagram)}
+
+Hình~\ref{fig:class} biểu diễn cấu trúc tĩnh gồm các thực thể miền (\code{User}, \code{Event}, \code{Reminder}, \code{NotificationRecord}, \code{EventStatus}), lớp dịch vụ nghiệp vụ (\code{EventService}), bộ lập lịch (\code{ReminderScheduler}), luồng nền (\code{BackgroundReminderWorker}) cùng hai giao diện trừu tượng (\code{EventRepository}, \code{NotificationChannel}). Quan hệ hợp thành (\emph{composition}) \code{Event 1 *-- 0..* Reminder} bảo đảm khi xóa sự kiện thì các lịch nhắc gắn kèm cũng bị xóa theo.
+
+\begin{figure}[H]
+\centering
+\safeimg{image/class_diagram.pdf}
+\caption{UML Class Diagram -- Các thực thể chính, dịch vụ và giao diện lưu trữ của SERS}
+\label{fig:class}
+\end{figure}
+
+% =========================================================
+% 5. ARCHITECTURE DESIGN
+% =========================================================
+\section{Thiết kế kiến trúc (Architecture Design)}
+
+\subsection{Lựa chọn mẫu kiến trúc: 4-Layer Architecture}
+
+Hệ thống SERS áp dụng mẫu \textbf{Kiến trúc phân tầng 4 lớp (4-Layer Architecture)} kết hợp phân hệ \textbf{Notification Service} tách biệt. Luồng điều khiển đi theo một chiều từ trên xuống dưới (Presentation $\rightarrow$ Application/Service $\rightarrow$ Domain $\rightarrow$ Data Access), giúp cô lập hoàn toàn quy tắc nghiệp vụ khỏi giao diện người dùng và công nghệ lưu trữ.
+
+\begin{figure}[H]
+\centering
+\safeimg{image/architecture_diagram.pdf}
+\caption{Sơ đồ kiến trúc tổng thể 4 tầng và phân hệ thông báo của SERS}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Vai trò từng tầng và luồng dữ liệu}
+
+\begin{table}[H]
+\centering
+\caption{Vai trò các tầng kiến trúc và luồng dữ liệu trong SERS}
+\label{tab:layers}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{3.0cm}P{5.7cm}Y@{}}
+\toprule
+\textbf{Tầng / Thành phần} & \textbf{Vai trò chính} & \textbf{Luồng dữ liệu \& giao tiếp}\\
+\midrule
+\textbf{1. Presentation Layer} & Hiển thị Web UI dashboard (lọc/tìm kiếm, chống XSS), cung cấp REST API (\code{/api/events}, \code{/api/notifications}, \code{/api/status}) và CLI (\code{sers.cli}). & Nhận đầu vào người dùng, định dạng JSON/văn bản và hiển thị thông báo lỗi.\\
+\textbf{2. Application Layer} & \code{EventService} điều phối các ca sử dụng (tạo, sửa, hủy, hoàn tất, mời, tra cứu nhật ký) và tiêm đồng hồ (\code{clock}) phục vụ kiểm thử. & Nhận dữ liệu đã phân tích từ Presentation; gọi Domain, Repository và Scheduler.\\
+\textbf{3. Domain Layer} & Đóng gói các thực thể (\code{Event}, \code{Reminder}, \code{User}, \code{NotificationRecord}), máy trạng thái \code{EventStatus} và quy tắc kiểm tra hợp lệ. & Hoàn toàn độc lập, không phụ thuộc HTTP hay SQL.\\
+\textbf{4. Data Access Layer} & Hiện thực giao diện \code{EventRepository} bằng \code{SQLiteEventRepository} (3 bảng \code{events}, \code{reminders}, \code{notification\_log}) và \code{InMemoryEventRepository}. & Ánh xạ đối tượng miền sang các câu lệnh SQL tham số hóa an toàn.\\
+\textbf{Notification Service} & \code{BackgroundReminderWorker} định kỳ kích hoạt \code{ReminderScheduler} đọc lịch nhắc đến hạn, phát thông báo qua \code{NotificationChannel} và ghi nhật ký. & Đồng bộ bằng \code{threading.Lock}, gửi tới chủ sự kiện và khách mời, lưu \code{NotificationRecord}.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Lý do phù hợp và công nghệ đề xuất}
+
+\begin{itemize}
+  \item \textbf{Tách biệt mối quan tâm (Separation of Concerns):} Các thành viên trong nhóm có thể làm song song giao diện, nghiệp vụ và lưu trữ mà không gây xung đột mã nguồn.
+  \item \textbf{Khả năng kiểm thử cao (Testability):} Việc tiêm \code{InMemoryEventRepository} và \code{clock} giả lập cho phép kiểm thử chính xác từng phút kích hoạt nhắc nhở chỉ trong vài mili-giây.
+  \item \textbf{Dễ mở rộng:} Chuyển từ SQLite sang PostgreSQL hoặc từ Console sang Email SMTP chỉ cần bổ sung một lớp hiện thực mới mà không sửa đổi \code{EventService}.
+  \item \textbf{Ngăn xếp công nghệ (Tech Stack):} Python 3.12 (thư viện chuẩn), \code{http.server} REST API + HTML/CSS/JS (hoặc Flask khi mở rộng), SQLite 3 (\code{sqlite3}), và bộ kiểm thử tự động \code{unittest}.
+\end{itemize}
+
+% =========================================================
+% 6. IMPLEMENTATION & CODE QUALITY
+% =========================================================
+\section{Cài đặt và chất lượng mã nguồn (Implementation \& Code Quality)}
+
+\subsection{Mã nguồn minh họa chức năng chính}
+
+Nhóm chọn chức năng cốt lõi \textbf{Tạo sự kiện, kiểm tra hợp lệ tập trung và kích hoạt nhắc nhở} để minh họa. Listing~\ref{lst:core} trích xuất khoảng 105 dòng mã sạch từ các mô-đun \code{sers/models.py}, \code{sers/service.py} và \code{sers/notification.py} với quy ước đặt tên rõ ràng, thụt lề nhất quán và chú thích đầy đủ.
+
+\begin{lstlisting}[language=Python,caption={Mã nguồn cốt lõi: miền nghiệp vụ, tạo sự kiện và gửi nhắc nhở (trích từ gói \code{sers/})},label={lst:core}]
+# --- Trich tu sers/models.py (Domain Validation & State Machine) ---
+class EventStatus(str, Enum):
+    CREATED = "CREATED"
+    SCHEDULED = "SCHEDULED"
+    NOTIFIED = "NOTIFIED"
+    COMPLETED = "COMPLETED"
+    CANCELLED = "CANCELLED"
+
+VALID_TRANSITIONS = {
+    EventStatus.CREATED:   {EventStatus.SCHEDULED, EventStatus.CANCELLED},
+    EventStatus.SCHEDULED: {EventStatus.NOTIFIED, EventStatus.CANCELLED},
+    EventStatus.NOTIFIED:  {EventStatus.COMPLETED, EventStatus.CANCELLED},
+    EventStatus.COMPLETED: set(),
+    EventStatus.CANCELLED: set(),
+}
+
+@dataclass
+class Event:
+    title: str
+    event_datetime: datetime
+    owner_id: str
+    description: str = ""
+    location: str = ""
+    reminder_minutes_before: int = 15
+    status: EventStatus = EventStatus.CREATED
+    invitees: List[str] = field(default_factory=list)
+    event_id: str = field(default_factory=lambda: str(uuid.uuid4())[:8])
+
+    def validate(self, reference_time: Optional[datetime] = None) -> None:
+        """Kiem tra hop le tap trung cho ca thao tac tao va cap nhat."""
+        if not self.title or not self.title.strip():
+            raise ValidationError("Event title is required and cannot be empty.")
+        if len(self.title.strip()) > 120:
+            raise ValidationError("Event title cannot exceed 120 characters.")
+        if reference_time is not None and self.event_datetime <= reference_time:
+            raise ValidationError("Event date and time must be in the future.")
+        if not (0 <= self.reminder_minutes_before <= 10080):
+            raise ValidationError("Reminder lead time must be 0..10080 minutes.")
+
+    def compute_reminder_time(self) -> datetime:
+        return self.event_datetime - timedelta(minutes=self.reminder_minutes_before)
+
+    def transition_to(self, next_status: EventStatus) -> None:
+        if next_status not in VALID_TRANSITIONS.get(self.status, set()):
+            raise ValidationError(
+                f"Invalid transition: {self.status.value} -> {next_status.value}"
+            )
+        self.status = next_status
+
+# --- Trich tu sers/service.py (Application Service Layer) ---
+class EventService:
+    def __init__(self, repository: EventRepository, scheduler: ReminderScheduler,
+                 clock: Callable[[], datetime] = datetime.now) -> None:
+        self.repository = repository
+        self.scheduler = scheduler
+        self.clock = clock
+
+    def create_event(self, title: str, date_str: str, time_str: str,
+                     owner_id: str, description: str = "", location: str = "",
+                     reminder_minutes_before: int = 15) -> Event:
+        """Kiem tra dau vao, luu su kien moi va lap lich nhac nho."""
+        event_dt = self._parse_datetime(date_str, time_str)
+        event = Event(
+            title=title.strip() if isinstance(title, str) else "",
+            description=description.strip(),
+            event_datetime=event_dt,
+            location=location.strip(),
+            owner_id=owner_id,
+            reminder_minutes_before=reminder_minutes_before,
+            status=EventStatus.CREATED,
+        )
+        event.validate(reference_time=self.clock())
+        event.transition_to(EventStatus.SCHEDULED)
+        self.repository.save_event(event)
+        self.scheduler.schedule_for_event(event)
+        return event
+
+# --- Trich tu sers/notification.py (Thread-Safe Reminder Dispatch & Audit Log) ---
+class ReminderScheduler:
+    def dispatch_due_reminders(self, current_time: datetime) -> List[Reminder]:
+        """Quet cac lich nhac den han va gui thong bao duy nhat mot lan."""
+        with self._dispatch_lock:
+            return self._dispatch_locked(current_time)
+
+    def _dispatch_locked(self, current_time: datetime) -> List[Reminder]:
+        dispatched: List[Reminder] = []
+        for reminder in self.repository.list_pending_reminders():
+            if not reminder.is_due(current_time):
+                continue
+            event = self.repository.get_event(reminder.event_id)
+            if event is None or event.status != EventStatus.SCHEDULED:
+                continue
+            message = self._format_message(event)
+            for recipient in [event.owner_id] + list(event.invitees):
+                self.channel.send(recipient, message, current_time)
+                self.repository.save_notification(
+                    NotificationRecord(event.event_id, recipient, message,
+                                       current_time, self.channel.name)
+                )
+            reminder.mark_sent(current_time)
+            self.repository.save_reminder(reminder)
+            event.transition_to(EventStatus.NOTIFIED)
+            self.repository.save_event(event)
+            dispatched.append(reminder)
+        return dispatched
+\end{lstlisting}
+
+\subsection{Kết quả kiểm tra mã nguồn chéo (Peer Code Inspection)}
+
+Các thành viên đã thực hiện kiểm tra chéo mã nguồn theo checklist về đặt tên, kiểm tra biên, quản lý tài nguyên, bảo mật và khả năng đọc hiểu. Bảng~\ref{tab:inspection} tóm tắt 6 vấn đề thực tế được phát hiện và khắc phục trong hai Sprint.
+
+\begin{table}[H]
+\centering
+\caption{Tóm tắt kết quả Peer Code Inspection}
+\label{tab:inspection}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{1.0cm}P{2.8cm}P{4.8cm}P{1.4cm}Y@{}}
+\toprule
+\textbf{Mã} & \textbf{Vị trí} & \textbf{Vấn đề phát hiện} & \textbf{Mức độ} & \textbf{Cách khắc phục}\\
+\midrule
+CI-1 & \code{repository.py} & \code{with sqlite3.connect(...)} chỉ commit giao dịch nhưng không đóng file handle trên Windows gây lỗi \code{PermissionError}. & Cao & Bọc kết nối bằng \code{@contextmanager} kèm \code{try/finally: conn.close()}.\\
+CI-2 & \code{models.py} & Thiếu kiểm tra cận trên/dưới cho \code{reminder\_minutes\_before}, cho phép số âm khiến nhắc sau giờ sự kiện. & Trung bình & Thêm điều kiện \code{0 <= lead <= 10080} (tối đa 7 ngày) trong \code{Event.validate()}.\\
+CI-3 & \code{service.py} & Gọi cứng \code{datetime.now()} trực tiếp trong service khiến khó viết unit test tất định theo mốc giờ. & Trung bình & Áp dụng Dependency Injection cho tham số \code{clock: Callable[[], datetime]}.\\
+CI-4 & \code{notification.py} & Đặt tên biến viết tắt (\code{r}, \code{msg}, \code{ts}) làm giảm tính rõ ràng trong vòng lặp gửi nhắc nhở. & Thấp & Đổi thành \code{reminder}, \code{message}, \code{current\_time} và bổ sung docstring.\\
+CI-5 & \code{server.py} & Web UI chèn trực tiếp \code{title}, \code{description} vào \code{innerHTML} và nội suy \code{event\_id} vào thuộc tính \code{onclick}, tiềm ẩn lỗ hổng XSS. & Cao & Bổ sung hàm \code{esc()} escape ký tự HTML và chuyển sang delegated event listener dùng \code{data-action}/\code{data-id}.\\
+CI-6 & \code{notification.py} & Khi luồng nền \code{BackgroundReminderWorker} và yêu cầu thủ công chạy đồng thời có thể gây tranh chấp (race condition) gửi trùng nhắc nhở. & Cao & Đồng bộ hóa \code{dispatch\_due\_reminders()} bằng \code{threading.Lock()} và bổ sung test đa luồng.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Phát hiện Code Smells và Tái cấu trúc (Refactoring)}
+
+\textbf{Code Smell 1 -- Logic kiểm tra trùng lặp (Duplicate Validation Logic):} Ở bản nháp đầu tiên, cả \code{create\_event()} và \code{update\_event()} đều lặp lại 8 dòng kiểm tra tiêu đề rỗng và ngày quá khứ. Khi thay đổi quy tắc, lập trình viên dễ sửa sót một nơi. \emph{Giải pháp tái cấu trúc:} Gom toàn bộ quy tắc về một nguồn chân lý duy nhất bằng phương thức \code{Event.validate()} ở Domain Layer.
+
+\textbf{Code Smell 2 -- Phương thức quá dài và trộn lẫn trách nhiệm (Long Method):} Hàm \code{create\_and\_schedule()} ban đầu dài 55 dòng vì vừa phân tích chuỗi ngày giờ, vừa ghi SQL sự kiện, vừa tính \code{trigger\_time} và định dạng chuỗi thông báo. \emph{Giải pháp tái cấu trúc:} Áp dụng kỹ thuật \emph{Extract Method} (\code{\_parse\_datetime()}) và \emph{Extract Class} (ủy quyền lập lịch và định dạng tin nhắn cho \code{ReminderScheduler}), rút ngắn \code{create\_event()} xuống còn 15 dòng gọn gàng, dễ đọc.
+
+% =========================================================
+% 7. SOFTWARE TESTING & QA
+% =========================================================
+\section{Kiểm thử phần mềm và đảm bảo chất lượng (Software Testing \& QA)}
+
+\subsection{Kế hoạch kiểm thử (Test Plan)}
+
+Nhóm lựa chọn 3 chức năng/User Stories trọng tâm để kiểm thử chính thức: \textbf{US1 (Tạo \& kiểm tra sự kiện)}, \textbf{US2/US4 (Sửa \& hủy sự kiện)}, và \textbf{US3 (Gửi nhắc nhở tự động)}, bổ sung kiểm thử chia sẻ người tham gia và lưu trữ SQLite.
+\begin{itemize}
+  \item \textbf{Mục tiêu (Objective):} Xác minh các chức năng hoạt động chính xác với dữ liệu hợp lệ, dữ liệu biên và dữ liệu lỗi; bảo đảm nhắc nhở kích hoạt đúng phút và chỉ gửi một lần; dữ liệu không bị mất khi khởi động lại.
+  \item \textbf{Mức độ kiểm thử (Test Levels):} (1) \emph{Unit Test} kiểm tra độc lập \code{Event.validate()}, chuyển trạng thái và \code{Reminder.is\_due()}; (2) \emph{Integration Test} kiểm tra sự phối hợp giữa \code{EventService}, \code{ReminderScheduler} và \code{InMemoryEventRepository}; (3) \emph{System Test} kiểm tra luồng đầu-cuối với \code{SQLiteEventRepository} trên đĩa.
+  \item \textbf{Phương pháp kiểm thử (Test Methods):} Kết hợp \emph{Black-box} (phân vùng tương đương cho tiêu đề/định dạng ngày, phân tích giá trị biên tại \code{09:58} so với \code{09:59}) và \emph{White-box} (phủ nhánh bảng chuyển trạng thái \code{VALID\_TRANSITIONS} và vòng lặp gửi thông báo).
+\end{itemize}
+
+\subsection{Danh sách các ca kiểm thử (Test Cases)}
+
+{\footnotesize
+\begin{longtable}{@{}P{1.0cm}P{2.8cm}P{3.4cm}P{3.4cm}P{2.1cm}P{1.1cm}@{}}
+\caption{Bảng các ca kiểm thử chức năng và hệ thống (T1--T11)}\label{tab:testcases}\\
+\toprule
+\textbf{ID} & \textbf{Mô tả} & \textbf{Đầu vào (Input)} & \textbf{Kết quả mong đợi} & \textbf{Loại test} & \textbf{Kết quả}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Mô tả} & \textbf{Đầu vào (Input)} & \textbf{Kết quả mong đợi} & \textbf{Loại test} & \textbf{Kết quả}\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\textbf{T1} & Tạo sự kiện hợp lệ & Title=``Meeting'', Date=``2026-12-15'', Time=``10:00'', Lead=15m & Lưu thành công ở trạng thái \code{SCHEDULED}; lịch nhắc lúc 09:45 & Black-box (Int) & \textcolor{mymidgreen}{\textbf{PASS}}\\
+\textbf{T2} & Thêm sự kiện thiếu tiêu đề & Title=``'' (rỗng), Date=``2026-12-15'', Time=``10:00'' & Ném \code{ValidationError}; báo lỗi rõ ràng; 0 bản ghi lưu & Black-box (Unit) & \textcolor{mymidgreen}{\textbf{PASS}}\\
+\textbf{T3} & Gửi nhắc nhở đúng thời điểm & Event=10:00, Lead=1m; Clock=09:58 rồi 09:59 & 09:58: 0 thông báo; 09:59: gửi 1 thông báo, trạng thái \code{NOTIFIED} & System (Boundary) & \textcolor{mymidgreen}{\textbf{PASS}}\\
+\textbf{T4} & Sai định dạng ngày & Title=``Workshop'', Date=``15-12-2026'', Time=``10:00'' & Ném \code{ValidationError} yêu cầu chuẩn \code{YYYY-MM-DD} & Black-box (Unit) & \textcolor{mymidgreen}{\textbf{PASS}}\\
+\textbf{T5} & Sửa giờ \& đặt lại lịch nhắc & Đổi Time thành ``11:00'', Lead=30m & Cập nhật sự kiện; lịch nhắc đổi sang 10:30 & Integration & \textcolor{mymidgreen}{\textbf{PASS}}\\
+\textbf{T6} & Hủy sự kiện không gửi nhắc & Hủy trước 09:59; Clock=09:59 & Trạng thái \code{CANCELLED}; 0 thông báo gửi ra & White-box (State) & \textcolor{mymidgreen}{\textbf{PASS}}\\
+\textbf{T7} & Người được mời nhận thông báo & Mời \code{bob@example.com}; đến giờ nhắc & Cả chủ sự kiện và Bob cùng nhận được thông báo & Integration & \textcolor{mymidgreen}{\textbf{PASS}}\\
+\textbf{T8} & Lưu bền vững SQLite & Tạo sự kiện, đóng và mở lại kết nối SQLite & Sự kiện và trạng thái được tải lại chính xác từ đĩa & System & \textcolor{mymidgreen}{\textbf{PASS}}\\
+\textbf{T9} & Nhật ký thông báo bền vững & Gửi nhắc nhở cho chủ sự kiện \& Bob; mở lại SQLite & 2 bản ghi \code{notification\_log} được lưu theo từng người nhận và còn nguyên sau khởi động lại & System & \textcolor{mymidgreen}{\textbf{PASS}}\\
+\textbf{T10} & Lập lịch nền tự động gửi & Khởi chạy \code{BackgroundReminderWorker}; đồng hồ chạm 09:59 & Tự động gửi đúng 1 lần không cần bấm tay; trạng thái chuyển \code{NOTIFIED} & System (Async) & \textcolor{mymidgreen}{\textbf{PASS}}\\
+\textbf{T11} & Luồng REST API \& chống XSS & \code{POST} $\rightarrow$ \code{PUT} $\rightarrow$ \code{/invite} $\rightarrow$ \code{/check} $\rightarrow$ \code{/complete} $\rightarrow$ \code{/notifications} & Toàn bộ mã HTTP 200/201 đúng đặc tả; UI escape HTML qua \code{esc()} & System (API/Sec) & \textcolor{mymidgreen}{\textbf{PASS}}\\
+\end{longtable}
+}
+
+\subsection{Bằng chứng chạy kiểm thử tự động}
+
+Toàn bộ 23 ca kiểm thử tự động trong thư mục \code{tests/} (\code{test\_models.py}, \code{test\_service.py}, \code{test\_reminder\_system.py}, \code{test\_sprint2\_features.py}) đã được thực thi thành công bằng \code{unittest} (Listing~\ref{lst:testout}).
+
+\begin{lstlisting}[caption={Kết quả thực thi bộ kiểm thử tự động SERS (23/23 PASS)},label={lst:testout}]
+$ python -m unittest discover -s tests -v
+test_invalid_state_transition_raises_error (test_models.TestEventModel) ... ok
+test_missing_title_raises_validation_error (test_models.TestEventModel) ... ok
+test_negative_lead_time_raises_validation_error (test_models.TestEventModel) ... ok
+test_past_event_date_raises_validation_error (test_models.TestEventModel) ... ok
+test_reminder_due_boundary (test_models.TestEventModel) ... ok
+test_user_validation (test_models.TestEventModel) ... ok
+test_valid_event_passes_validation (test_models.TestEventModel) ... ok
+test_valid_lifecycle_state_transitions (test_models.TestEventModel) ... ok
+test_T3_reminder_delivery_triggers_at_exact_lead_time (test_reminder_system.TestReminderSystem) ... ok
+test_T8_sqlite_persistence_across_service_restarts (test_reminder_system.TestReminderSystem) ... ok
+test_T1_create_event_with_valid_data (test_service.TestEventService) ... ok
+test_T2_create_event_with_missing_title_fails (test_service.TestEventService) ... ok
+test_T4_create_event_with_invalid_date_format_fails (test_service.TestEventService) ... ok
+test_T5_edit_event_reschedules_reminder (test_service.TestEventService) ... ok
+test_T6_cancel_event_suppresses_reminder (test_service.TestEventService) ... ok
+test_T7_invite_participant_receives_reminder (test_service.TestEventService) ... ok
+test_T10_worker_dispatches_due_reminder_automatically (test_sprint2_features.TestBackgroundReminderWorker) ... ok
+test_concurrent_checks_never_double_send (test_sprint2_features.TestBackgroundReminderWorker) ... ok
+test_worker_survives_errors_and_rejects_bad_interval (test_sprint2_features.TestBackgroundReminderWorker) ... ok
+test_T9_delivery_log_persisted_per_recipient (test_sprint2_features.TestNotificationLog) ... ok
+test_T11_full_event_lifecycle_over_rest_api (test_sprint2_features.TestRestApi) ... ok
+test_api_error_handling (test_sprint2_features.TestRestApi) ... ok
+test_web_ui_escapes_user_content (test_sprint2_features.TestRestApi) ... ok
+----------------------------------------------------------------------
+Ran 23 tests in 2.096s  --  OK (100% Pass Rate)
+\end{lstlisting}
+
+% =========================================================
+% 8. REFLECTION & RETROSPECTIVE
+% =========================================================
+\section{Tổng kết và nhìn lại quá trình (Reflection \& Retrospective)}
+
+Cuối Sprint 2, nhóm tổ chức buổi họp Retrospective theo khung \textbf{Start / Stop / Continue} để đánh giá thẳng thắn hiệu quả làm việc nhóm và đề xuất cải tiến cho các dự án phần mềm tiếp theo.
+
+\subsection{Bảng đánh giá Start / Stop / Continue}
+
+\begin{table}[H]
+\centering
+\caption{Tổng kết Retrospective của nhóm theo khung Start / Stop / Continue}
+\label{tab:retro}
+\small
+\begin{tabularx}{\textwidth}{@{}P{2.5cm}Y@{}}
+\toprule
+\textbf{Hạng mục} & \textbf{Phản hồi và hành động cải tiến của nhóm}\\
+\midrule
+\textbf{Start} &
+\begin{itemize}
+  \item Bắt đầu viết unit test song song ngay khi thiết kế lớp miền (TDD) để phát hiện sớm các lỗi môi trường như khóa file SQLite trên Windows.
+  \item Tổ chức phiên rà soát đồng bộ sơ đồ UML giữa Sprint nhằm tránh sai lệch tên hàm giữa tài liệu và mã nguồn.
+  \item Thống nhất sớm đặc tả JSON API trước khi chia việc giao diện và backend.
+\end{itemize}\\
+\midrule
+\textbf{Stop} &
+\begin{itemize}
+  \item Ngừng đánh giá thấp độ phức tạp của các tác vụ hạ tầng và xử lý biên (phân tích ngày giờ, giải phóng kết nối CSDL).
+  \item Ngừng gộp mã nguồn (merge) khi chưa có ít nhất một thành viên kiểm tra chéo (peer review).
+  \item Ngừng mở rộng tính năng tùy chọn trước khi toàn bộ nhóm \emph{Must Have} vượt qua kiểm thử.
+\end{itemize}\\
+\midrule
+\textbf{Continue} &
+\begin{itemize}
+  \item Tiếp tục áp dụng kiến trúc phân tầng kèm interface trừu tượng và tiêm phụ thuộc (\code{clock}, \code{repository}) giúp kiểm thử nhanh và ổn định.
+  \item Tiếp tục duy trì Ma trận truy vết yêu cầu (RTM) để bảo đảm không bỏ sót yêu cầu hay sơ đồ nào.
+  \item Tiếp tục duy trì trao đổi ngắn hàng ngày và quản lý phiên bản tập trung rõ ràng.
+\end{itemize}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Bài học rút ra của nhóm}
+
+Qua dự án Smart Event Reminder System, nhóm nhận thức rõ rằng quy trình Công nghệ Phần mềm bài bản giúp tiết kiệm rất nhiều thời gian sửa lỗi về sau. Thứ nhất, kỹ thuật ước lượng \textbf{Planning Poker} chỉ chính xác khi công việc được chia nhỏ và bóc tách rõ các yếu tố biên. Thứ hai, các sơ đồ \textbf{UML không chỉ để trình bày báo cáo} mà là bản thiết kế sống: việc đối chiếu sơ đồ State Diagram với mã nguồn giúp nhóm phát hiện sớm lỗi nhắc nhở mồ côi khi hủy sự kiện. Cuối cùng, kết hợp \textbf{Peer Code Inspection} và kiểm thử tự động mang lại sự tự tin cao khi tái cấu trúc mã mà không làm hỏng tính năng cũ.
+
+\subsection{Phản hồi cá nhân của các thành viên}
+
+\begin{table}[H]
+\centering
+\caption{Đóng góp và phản hồi cá nhân của từng thành viên}
+\label{tab:personal}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{4.2cm}Y@{}}
+\toprule
+\textbf{Thành viên \& Vai trò} & \textbf{Phản hồi cá nhân về đóng góp và bài học}\\
+\midrule
+\textbf{Trần Minh Thuật} (2413393)\\ \emph{Scrum Master \& Requirements} & Phụ trách lập kế hoạch Scrum, Planning Poker, Burndown Chart và đặc tả FR/NFR, User Stories, MoSCoW. Học được cách viết tiêu chí chấp nhận rõ ràng để chuyển hóa trực tiếp thành test case.\\
+\addlinespace
+\textbf{Trần Quốc Trung} (2413715)\\ \emph{System Architect \& UML} & Thiết kế kiến trúc 4 tầng và vẽ 3 sơ đồ UML đồng bộ với mã nguồn. Nhận thấy việc đóng gói máy trạng thái ngay trong Domain Layer giúp loại bỏ sớm nhiều lỗi logic.\\
+\addlinespace
+\textbf{Võ Lưu Thiên Phú} (2412693)\\ \emph{Lead Developer \& QA} & Cài đặt gói \code{sers/}, SQLite repository, luồng nhắc nền, nhật ký thông báo, Web UI/CLI và bộ 23 test tự động \code{unittest}. Qua peer review rút ra giá trị thiết thực của việc refactoring, bảo mật XSS và đồng bộ đa luồng.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Hướng phát triển trong tương lai (Future Work)}
+
+Nhờ kiến trúc phân tầng và các interface trừu tượng (\code{EventRepository}, \code{NotificationChannel}), các hạng mục PBI-14 đến PBI-17 trong Product Backlog có thể được triển khai ở Sprint 3 mà không làm thay đổi lõi nghiệp vụ hiện có:
+\begin{itemize}
+  \item \textbf{Kênh thông báo Email SMTP / Web Push (PBI-14):} Bổ sung lớp \code{EmailNotificationChannel} dùng \code{smtplib} theo mẫu Strategy và nguyên lý Open/Closed.
+  \item \textbf{Nhiều mốc nhắc \& Snooze (PBI-15):} Cho phép gắn nhiều mốc nhắc cho một sự kiện (1 ngày, 1 giờ, 15 phút trước) và hoãn nhắc nhanh 5--10 phút.
+  \item \textbf{Sự kiện lặp lại \& đồng bộ lịch (PBI-16):} Hỗ trợ quy tắc lặp lại (hàng ngày/tuần/tháng), phát hiện trùng lịch và xuất/nhập tệp chuẩn \code{.ics} (iCalendar).
+  \item \textbf{Xác thực \& phân quyền (PBI-17):} Đăng nhập bằng phiên/JWT, phân tách quyền User và Admin, kèm cơ chế xác nhận tham dự (Accept/Decline) cho người được mời.
+\end{itemize}
+
+% =========================================================
+% REFERENCES
+% =========================================================
+\begin{thebibliography}{9}
+\bibitem{sommerville} Ian Sommerville, \emph{Software Engineering}, 10th Edition, Pearson, 2016.
+\bibitem{scrumguide} Ken Schwaber and Jeff Sutherland, \emph{The Scrum Guide: The Definitive Guide to Scrum}, 2020.
+\bibitem{fowler} Martin Fowler, \emph{Refactoring: Improving the Design of Existing Code}, 2nd Edition, Addison-Wesley, 2018.
+\bibitem{python} Python Software Foundation, \emph{Python 3.12 Standard Library Documentation (\code{sqlite3}, \code{unittest}, \code{http.server})}, \url{https://docs.python.org/3/library/}.
+\end{thebibliography}
+
+\end{document}

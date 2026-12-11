@@ -1,0 +1,114 @@
+%% Smart Event Reminder System (SERS) — Mermaid Diagram Sources
+
+%% 1. Sequence Diagram: Create Event & Schedule Reminder
+sequenceDiagram
+    actor User
+    participant UI as EventUI / REST API
+    participant Svc as EventService
+    participant Repo as EventRepository
+    participant Sched as ReminderScheduler
+
+    User->>UI: submitEvent(title, date, time, location)
+    UI->>Svc: create_event(...)
+    Svc->>Svc: parse_datetime() & validate()
+    alt Valid event input
+        Svc->>Repo: save_event(event [SCHEDULED])
+        Repo-->>Svc: savedEvent
+        Svc->>Sched: schedule_for_event(event)
+        Sched->>Repo: save_reminder(reminder)
+        Sched-->>Svc: reminderScheduled
+        Svc-->>UI: 201 Created (event)
+        UI-->>User: displayConfirmation()
+    else Invalid input (empty title / past date)
+        Svc-->>UI: raise ValidationError
+        UI-->>User: displayErrorMessage()
+    end
+
+%% 2. State Diagram: Event Lifecycle
+stateDiagram-v2
+    [*] --> Created
+    Created --> Scheduled: save() [valid]
+    Created --> Cancelled: cancel_event()
+    Scheduled --> Scheduled: update_event() / reschedule
+    Scheduled --> Notified: dispatch() [now >= trigger_time]
+    Scheduled --> Cancelled: cancel_event()
+    Notified --> Completed: complete_event()
+    Notified --> Cancelled: cancel_event()
+    Completed --> [*]
+    Cancelled --> [*]
+
+%% 3. Class Diagram
+classDiagram
+    class User {
+        +str user_id
+        +str name
+        +str email
+        +str role
+        +validate()
+    }
+    class Event {
+        +str event_id
+        +str title
+        +str description
+        +datetime event_datetime
+        +str location
+        +int reminder_minutes_before
+        +EventStatus status
+        +validate(ref_time)
+        +compute_reminder_time() datetime
+        +transition_to(status)
+        +add_invitee(email)
+    }
+    class EventStatus {
+        <<enumeration>>
+        CREATED
+        SCHEDULED
+        NOTIFIED
+        COMPLETED
+        CANCELLED
+    }
+    class Reminder {
+        +str reminder_id
+        +str event_id
+        +datetime trigger_time
+        +bool sent
+        +is_due(current_time) bool
+        +mark_sent(sent_time)
+    }
+    class EventService {
+        -EventRepository repository
+        -ReminderScheduler scheduler
+        +create_event() Event
+        +update_event() Event
+        +cancel_event() Event
+        +delete_event() bool
+        +invite_participant() Event
+        +check_and_send_reminders() List
+    }
+    class EventRepository {
+        <<interface>>
+        +save_event(event)
+        +get_event(id)
+        +list_events(owner_id)
+        +delete_event(id)
+        +save_reminder(reminder)
+        +list_pending_reminders()
+    }
+    class SQLiteEventRepository
+    class ReminderScheduler {
+        +schedule_for_event(event)
+        +dispatch_due_reminders(now)
+    }
+    class NotificationChannel {
+        <<interface>>
+        +send(recipient, message, sent_at)
+    }
+
+    User "1" -- "0..*" Event : owns
+    Event *-- "0..*" Reminder
+    Event ..> EventStatus
+    EventService --> EventRepository
+    EventService --> ReminderScheduler
+    SQLiteEventRepository ..|> EventRepository
+    ReminderScheduler --> EventRepository
+    ReminderScheduler --> NotificationChannel

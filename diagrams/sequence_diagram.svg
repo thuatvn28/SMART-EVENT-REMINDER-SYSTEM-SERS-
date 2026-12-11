@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 490" width="820" height="490" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+    <marker id="open-arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#b91c1c" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <rect width="820" height="490" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="410" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">UML Sequence Diagram: Create Event &amp; Schedule Reminder</text>
+
+  <!-- Lifelines X: User=68, API=222, Service=382, Repo=542, Scheduler=704 -->
+  <!-- Actor: User -->
+  <g stroke="#0f172a" stroke-width="1.5" fill="none">
+    <circle cx="68" cy="52" r="8"/>
+    <line x1="68" y1="60" x2="68" y2="78"/>
+    <line x1="56" y1="67" x2="80" y2="67"/>
+    <line x1="68" y1="78" x2="59" y2="89"/>
+    <line x1="68" y1="78" x2="77" y2="89"/>
+  </g>
+  <text x="68" y="103" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">User</text>
+
+  <!-- Participant Boxes -->
+  <g font-size="11.5" font-weight="700" text-anchor="middle">
+    <rect x="162" y="48" width="120" height="36" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    <text x="222" y="70" fill="#1e3a8a">:EventAPI</text>
+
+    <rect x="322" y="48" width="120" height="36" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    <text x="382" y="70" fill="#1e3a8a">:EventService</text>
+
+    <rect x="477" y="48" width="130" height="36" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    <text x="542" y="70" fill="#1e3a8a">:EventRepository</text>
+
+    <rect x="632" y="48" width="144" height="36" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    <text x="704" y="70" fill="#1e3a8a">:ReminderScheduler</text>
+  </g>
+
+  <!-- Dashed Lifelines -->
+  <g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,5">
+    <line x1="68" y1="108" x2="68" y2="474"/>
+    <line x1="222" y1="84" x2="222" y2="474"/>
+    <line x1="382" y1="84" x2="382" y2="474"/>
+    <line x1="542" y1="84" x2="542" y2="474"/>
+    <line x1="704" y1="84" x2="704" y2="474"/>
+  </g>
+
+  <!-- Activation bars -->
+  <rect x="217" y="122" width="10" height="336" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+  <rect x="377" y="144" width="10" height="292" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+  <!-- Nested activation bar for self-call -->
+  <rect x="382" y="178" width="10" height="22" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="1"/>
+  <rect x="537" y="246" width="10" height="34" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+  <rect x="699" y="294" width="10" height="58" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+  <rect x="537" y="308" width="10" height="22" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+
+  <!-- 1. User -> API -->
+  <line x1="68" y1="126" x2="215" y2="126" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="145" y="120" text-anchor="middle" font-size="10" fill="#0f172a">1: submitEvent(title, date, time)</text>
+
+  <!-- 2. API -> Service -->
+  <line x1="227" y1="148" x2="375" y2="148" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="301" y="142" text-anchor="middle" font-size="10" fill="#0f172a">2: create_event(...)</text>
+
+  <!-- 3. Self-call parse & validate -->
+  <path d="M 387 166 L 430 166 L 430 184 L 394 184" fill="none" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <text x="436" y="179" font-size="10" fill="#0f172a">3: _parse_datetime() &amp; validate()</text>
+
+  <!-- ALT Fragment -->
+  <rect x="34" y="208" width="760" height="258" rx="4" fill="none" stroke="#475569" stroke-width="1.2"/>
+  <polygon points="34,208 80,208 80,224 70,232 34,232" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+  <text x="54" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">alt</text>
+  <text x="88" y="224" font-size="10.2" font-weight="700" fill="#15803d">[valid event input]</text>
+
+  <!-- 4. Service -> Repo: save_event -->
+  <line x1="387" y1="250" x2="535" y2="250" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="461" y="244" text-anchor="middle" font-size="10" fill="#0f172a">4: save_event(event)</text>
+
+  <!-- 5. Repo -> Service: return -->
+  <line x1="535" y1="274" x2="389" y2="274" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#open-arrow)"/>
+  <text x="461" y="269" text-anchor="middle" font-size="9.8" fill="#475569">5: savedEvent (SCHEDULED)</text>
+
+  <!-- 6. Service -> Scheduler -->
+  <line x1="387" y1="298" x2="697" y2="298" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="620" y="292" text-anchor="middle" font-size="10" fill="#0f172a">6: schedule_for_event(event)</text>
+
+  <!-- 7. Scheduler -> Repo: save_reminder -->
+  <line x1="699" y1="316" x2="549" y2="316" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="623" y="310" text-anchor="middle" font-size="10" fill="#0f172a">7: save_reminder(rem)</text>
+
+  <!-- 8. Scheduler -> Service: return reminder -->
+  <line x1="699" y1="346" x2="389" y2="346" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#open-arrow)"/>
+  <text x="623" y="340" text-anchor="middle" font-size="9.8" fill="#475569">8: reminderScheduled</text>
+
+  <!-- 9. Service -> API -> User -->
+  <line x1="375" y1="366" x2="229" y2="366" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#open-arrow)"/>
+  <text x="301" y="361" text-anchor="middle" font-size="9.8" fill="#475569">9: 201 Created (event)</text>
+  <line x1="215" y1="384" x2="70" y2="384" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#open-arrow)"/>
+  <text x="142" y="379" text-anchor="middle" font-size="9.8" fill="#15803d">10: displayConfirmation()</text>
+
+  <!-- ELSE divider -->
+  <line x1="34" y1="398" x2="794" y2="398" stroke="#475569" stroke-width="1.1" stroke-dasharray="5,4"/>
+  <text x="80" y="414" font-size="10" font-weight="700" fill="#b91c1c">[invalid input]</text>
+
+  <!-- 11. Error path -->
+  <line x1="375" y1="432" x2="229" y2="432" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#open-arrow-red)"/>
+  <text x="301" y="426" text-anchor="middle" font-size="9.8" fill="#b91c1c">11: raise ValidationError</text>
+  <line x1="215" y1="452" x2="70" y2="452" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#open-arrow-red)"/>
+  <text x="142" y="446" text-anchor="middle" font-size="9.8" fill="#b91c1c">12: displayErrorMessage()</text>
+</svg>

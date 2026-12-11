@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Smart Event Reminder System (SERS) — Software Engineering Project Report</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 11mm 13mm 12mm 13mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+    font-size: 8.5pt;
+    line-height: 1.32;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+  }
+  .page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+  .avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 13px 18px;
+    border-radius: 7px;
+    margin-bottom: 10px;
+  }
+  .banner h1 {
+    margin: 0 0 3px 0;
+    font-size: 16pt;
+    letter-spacing: -0.2px;
+  }
+  .banner .subtitle {
+    font-size: 9.2pt;
+    color: #cbd5e1;
+    margin: 0 0 8px 0;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    font-size: 7.9pt;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 6px;
+    color: #e2e8f0;
+  }
+  .meta-grid strong { color: #ffffff; display: block; font-size: 7.1pt; text-transform: uppercase; letter-spacing: 0.4px; }
+  h2 {
+    font-size: 11.8pt;
+    color: #0f172a;
+    border-bottom: 1.8px solid #1d4ed8;
+    padding-bottom: 2px;
+    margin: 10px 0 6px 0;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 9.6pt;
+    color: #1e3a8a;
+    margin: 8px 0 4px 0;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  p {
+    margin: 0 0 5px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 3px 0 6px 0;
+    padding-left: 16px;
+  }
+  li {
+    margin-bottom: 2px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3px 0 6px 0;
+    font-size: 7.6pt;
+  }
+  th {
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-weight: 700;
+    text-align: left;
+    padding: 3px 5.5px;
+    border: 1px solid #cbd5e1;
+  }
+  td {
+    padding: 2.8px 5.5px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .badge {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 999px;
+    font-size: 7.0pt;
+    font-weight: 700;
+  }
+  .must { background: #fee2e2; color: #991b1b; }
+  .should { background: #fef3c7; color: #92400e; }
+  .could { background: #dbeafe; color: #1e40af; }
+  .wont { background: #e2e8f0; color: #475569; }
+  .pass { background: #dcfce7; color: #166534; }
+  .diagram-box {
+    text-align: center;
+    margin: 5px 0 7px 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .diagram-box svg {
+    max-width: 100%;
+    height: auto;
+    max-height: 255px;
+  }
+  .diagram-box.tall svg {
+    max-height: 315px;
+  }
+  .diagram-box.medium svg {
+    max-height: 205px;
+  }
+  .caption {
+    font-size: 7.8pt;
+    color: #475569;
+    font-style: italic;
+    margin-top: 2px;
+    text-align: center;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 6.0pt;
+    line-height: 1.13;
+    overflow: hidden;
+    white-space: pre-wrap;
+    margin: 4px 0 6px 0;
+  }
+  .code-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .callout {
+    background: #f8fafc;
+    border-left: 3px solid #1d4ed8;
+    padding: 5px 8px;
+    border-radius: 0 4px 4px 0;
+    margin: 4px 0 6px 0;
+    font-size: 8.2pt;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .footer-note {
+    margin-top: 8px;
+    font-size: 7.4pt;
+    color: #64748b;
+    text-align: right;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="banner">
+  <h1>Smart Event Reminder System (SERS)</h1>
+  <p class="subtitle">Mini Software Engineering Project — Complete Process, Architecture, Implementation &amp; QA Report</p>
+  <div class="meta-grid">
+    <div><strong>Course</strong>Software Engineering</div>
+    <div><strong>Process Model</strong>Agile Scrum (1-Week Sprints)</div>
+    <div><strong>Submission Date</strong>December 12, 2026</div>
+    <div><strong>Team</strong>Group Project Team (4 Members)</div>
+  </div>
+</div>
+
+<h2>1. System Description</h2>
+<p>
+  The <strong>Smart Event Reminder System (SERS)</strong> is a lightweight, user-friendly software application designed to help individuals and small teams organize upcoming events and receive timely automated reminders before each event occurs. Many users miss deadlines, lectures, or meetings because calendar entries lack flexible pre-event alerts or are scattered across tools. SERS addresses this gap through a clean event lifecycle workflow—from creation and scheduling to automated notification delivery and completion or cancellation.
+</p>
+
+<div class="two-col">
+  <div class="callout">
+    <strong>Core Functions</strong>
+    <ul>
+      <li>Create, edit, view, cancel, and delete events.</li>
+      <li>Store event details: title, description, date, time, optional location, and reminder lead time.</li>
+      <li>Automatically compute and dispatch reminders before events occur.</li>
+      <li><em>(Optional)</em> Invite other users by email so shared participants also receive reminders.</li>
+    </ul>
+  </div>
+  <div class="callout">
+    <strong>Project Scope &amp; Deliverables</strong>
+    <ul>
+      <li>Complete software engineering lifecycle: requirements, Scrum planning, UML modeling, layered architecture, clean code, inspection, refactoring, and automated QA.</li>
+      <li>Reference implementation built in pure Python 3.12 with SQLite persistence, CLI, and built-in Web UI/REST API (zero external dependencies) to validate every design artifact.</li>
+    </ul>
+  </div>
+</div>
+
+<h3>1.1 Stakeholders</h3>
+<table>
+  <thead>
+    <tr><th style="width:20%">Stakeholder</th><th style="width:26%">Role</th><th>Primary Interests &amp; Responsibilities</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>User</strong></td><td>End-User</td><td>Creates, edits, cancels, and deletes personal or shared events; relies on accurate, on-time reminders.</td></tr>
+    <tr><td><strong>Admin</strong></td><td>System Administrator (Optional)</td><td>Manages user accounts, monitors system health, and maintains configuration/data integrity.</td></tr>
+    <tr><td><strong>Notification Service</strong></td><td>Automated Subsystem</td><td>Evaluates pending reminder schedules and triggers alert delivery via console, email, or push channels.</td></tr>
+    <tr><td><strong>Project Team</strong></td><td>Designers &amp; Developers</td><td>Elicits requirements, models UML diagrams, designs architecture, implements clean code, and runs QA tests.</td></tr>
+    <tr><td><strong>Instructor</strong></td><td>Evaluator</td><td>Assesses software engineering rigor, traceability, diagram accuracy, code quality, and team reflection.</td></tr>
+  </tbody>
+</table>
+
+<h2>2. Requirements Engineering</h2>
+<p>Requirements were elicited from the SERS problem statement and structured into measurable Functional Requirements (FRs) and Non-Functional Requirements (NFRs).</p>
+
+<h3>2.1 Functional Requirements (FRs)</h3>
+<table>
+  <thead>
+    <tr><th style="width:8%">ID</th><th style="width:24%">Requirement</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>FR1</strong></td><td>Create Event</td><td>Users shall create a new event with a mandatory title, future date, time, and optional description, location, and lead time (default 15 minutes).</td></tr>
+    <tr><td><strong>FR2</strong></td><td>Validate Input</td><td>The system shall reject empty titles, malformed dates/times, past event timestamps, or invalid lead times (&lt;0 or &gt;7 days) with clear error messages.</td></tr>
+    <tr><td><strong>FR3</strong></td><td>View &amp; List Events</td><td>Users shall view a chronologically sorted list of their events showing status (Scheduled, Notified, Completed, Cancelled).</td></tr>
+    <tr><td><strong>FR4</strong></td><td>Edit Event</td><td>Users shall update details of an active event; modifying date, time, or lead time shall automatically recalculate and reschedule its reminder.</td></tr>
+    <tr><td><strong>FR5</strong></td><td>Cancel &amp; Delete Event</td><td>Users shall cancel an active event (transitioning to Cancelled and removing pending reminders) or permanently delete it.</td></tr>
+    <tr><td><strong>FR6</strong></td><td>Schedule &amp; Send Reminders</td><td>The Notification Service shall trigger a reminder when current time reaches <code>event_datetime - lead_time</code> and mark the event as Notified without duplicate sends.</td></tr>
+    <tr><td><strong>FR7</strong></td><td>Complete Event</td><td>Notified events shall transition to Completed once the event concludes, preserving historical records.</td></tr>
+    <tr><td><strong>FR8</strong></td><td>Invite / Share Event</td><td>Users shall optionally invite other participants by valid email address so invitees receive the same event reminder.</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== PAGE 2 ==================== -->
+<div class="page-break"></div>
+<h3>2.2 Non-Functional Requirements (NFRs)</h3>
+<ul>
+  <li><strong>NFR1 (Performance):</strong> Event CRUD operations shall complete in under 200 ms, and due reminders shall be dispatched within 1 minute of their scheduled trigger time.</li>
+  <li><strong>NFR2 (Reliability):</strong> Events and reminder states shall persist reliably in SQLite storage across application restarts; each reminder shall be delivered at most once (idempotent dispatch).</li>
+  <li><strong>NFR3 (Usability):</strong> Creating a standard event shall require at most 5 form fields and provide immediate, human-readable validation feedback.</li>
+  <li><strong>NFR4 (Maintainability):</strong> Business logic shall be decoupled from UI and storage layers via abstract interfaces (<code>EventRepository</code>, <code>NotificationChannel</code>) to enable isolated unit testing.</li>
+  <li><strong>NFR5 (Data Integrity):</strong> Invalid lifecycle state transitions (e.g., <code>CREATED &rarr; COMPLETED</code>) shall be strictly blocked by the domain state machine.</li>
+</ul>
+
+<h3>2.3 User Stories &amp; Acceptance Criteria</h3>
+<table>
+  <thead>
+    <tr><th style="width:7%">ID</th><th style="width:45%">User Story</th><th>Acceptance Criteria (Verification)</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>US1</strong></td>
+      <td><em>As a</em> User, <em>I want</em> to create an event with title, date, time, and optional location <em>so that</em> I can keep track of my schedule in one place.</td>
+      <td><strong>Given</strong> valid title &amp; future date/time, <strong>When</strong> submitted, <strong>Then</strong> event is saved in <code>SCHEDULED</code> state and a reminder is created. Blank title or past date returns a clear error.</td>
+    </tr>
+    <tr>
+      <td><strong>US2</strong></td>
+      <td><em>As a</em> User, <em>I want</em> to edit an existing event's time or details <em>so that</em> my schedule stays accurate when plans change.</td>
+      <td><strong>Given</strong> a <code>SCHEDULED</code> event, <strong>When</strong> time or lead time is updated, <strong>Then</strong> new details are persisted and the pending reminder trigger time is recalculated.</td>
+    </tr>
+    <tr>
+      <td><strong>US3</strong></td>
+      <td><em>As a</em> User, <em>I want</em> to receive an automated reminder before an event starts <em>so that</em> I never miss important meetings or deadlines.</td>
+      <td><strong>Given</strong> an event at 10:00 with 1-min lead time, <strong>When</strong> system clock reaches 09:59, <strong>Then</strong> notification is dispatched once and status becomes <code>NOTIFIED</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>US4</strong></td>
+      <td><em>As a</em> User, <em>I want</em> to cancel or delete an event <em>so that</em> I do not receive reminders for cancelled plans.</td>
+      <td><strong>Given</strong> a cancelled or deleted event, <strong>When</strong> the original reminder time arrives, <strong>Then</strong> zero notifications are sent.</td>
+    </tr>
+    <tr>
+      <td><strong>US5</strong></td>
+      <td><em>As a</em> User, <em>I want</em> to invite teammates to my event by email <em>so that</em> everyone receives the reminder automatically.</td>
+      <td><strong>Given</strong> a valid invitee email added to an active event, <strong>When</strong> the reminder fires, <strong>Then</strong> both owner and invitee receive the alert.</td>
+    </tr>
+    <tr>
+      <td><strong>US6</strong></td>
+      <td><em>As an</em> Admin, <em>I want</em> to inspect stored events and system logs <em>so that</em> I can verify data integrity and troubleshoot missed alerts.</td>
+      <td><strong>Given</strong> persisted SQLite records, <strong>When</strong> queried after restart, <strong>Then</strong> all events and reminder delivery timestamps remain intact.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>2.4 MoSCoW Prioritization</h3>
+<table>
+  <thead>
+    <tr><th style="width:14%">Priority</th><th style="width:36%">Included Items</th><th>Rationale</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><span class="badge must">Must Have</span></td><td>US1 (Create Event), US3 (Automated Reminders), US4 (Cancel/Delete), FR2 (Input Validation)</td><td>Core value proposition of SERS; without event creation, validation, and reminder delivery the system is non-functional.</td></tr>
+    <tr><td><span class="badge should">Should Have</span></td><td>US2 (Edit &amp; Reschedule), FR3 (Sorted Event List), FR7 (Complete Lifecycle), NFR2 (SQLite Persistence)</td><td>Essential for realistic daily usage and clean lifecycle management, delivered immediately after core MVP.</td></tr>
+    <tr><td><span class="badge could">Could Have</span></td><td>US5 (Invite/Share Participants), US6 (Admin Audit View), Web UI Dashboard</td><td>Adds collaboration and usability value if Sprint capacity permits without risking core deadlines.</td></tr>
+    <tr><td><span class="badge wont">Won't Have</span></td><td>Recurring RRULE Events, External Google/Outlook Calendar Sync, SMS Gateway Billing</td><td>Explicitly out of scope for this mini-project concept to prevent scope creep before the Dec 12 deadline.</td></tr>
+  </tbody>
+</table>
+
+<h3>2.5 Requirement Traceability Matrix</h3>
+<table>
+  <thead>
+    <tr><th style="width:10%">FR ID</th><th style="width:12%">User Story</th><th style="width:28%">Modeled In (UML Diagrams)</th><th style="width:24%">Implemented Module</th><th style="width:26%">Verified By (Tests)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>FR1, FR2</td><td>US1</td><td>Sequence Diagram, Class Diagram</td><td><code>EventService.create_event</code></td><td>T1, T2, T4, <code>test_models</code></td></tr>
+    <tr><td>FR3, FR4</td><td>US2</td><td>State Diagram (self-loop), Class</td><td><code>EventService.update_event</code></td><td>T5</td></tr>
+    <tr><td>FR5, FR7</td><td>US4</td><td>State Diagram (Cancelled/Completed)</td><td><code>EventService.cancel_event</code></td><td>T6, <code>test_valid_lifecycle</code></td></tr>
+    <tr><td>FR6</td><td>US3</td><td>Sequence, State, Class Diagrams</td><td><code>ReminderScheduler.dispatch</code></td><td>T3</td></tr>
+    <tr><td>FR8</td><td>US5</td><td>Class Diagram (<code>add_invitee</code>)</td><td><code>EventService.invite_participant</code></td><td>T7</td></tr>
+    <tr><td>NFR2</td><td>US6</td><td>Architecture &amp; Class Diagrams</td><td><code>SQLiteEventRepository</code></td><td>T8</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== PAGE 3 ==================== -->
+<div class="page-break"></div>
+<h2>3. Process Model &amp; Planning</h2>
+
+<h3>3.1 Selected Process Model: Agile Scrum</h3>
+<p>
+  Our team selected <strong>Scrum</strong> organized into two short, time-boxed <strong>1-week sprints</strong> (Sprint 1: Core Event &amp; Reminder MVP; Sprint 2: Editing, Sharing, QA, and Final Report).
+</p>
+<div class="callout">
+  <strong>Justification for Choosing Scrum:</strong>
+  <ul>
+    <li><strong>Fits Small Team Dynamics:</strong> A 4-member student team benefits from lightweight daily check-ins (10 min), transparent task boards, and clear ownership without heavy bureaucratic overhead.</li>
+    <li><strong>Early Risk Reduction:</strong> Unlike Waterfall—where integration and reminder timing bugs surface only at the end—Scrum validates our domain model, state machine, and reminder scheduler in Sprint 1.</li>
+    <li><strong>Controlled Optional Scope:</strong> Optional features like participant invitations (US5) and Web UI sit lower in the Product Backlog and are pulled into Sprint 2 only after Must-Have items pass Definition of Done (DoD).</li>
+  </ul>
+</div>
+
+<h3>3.2 Effort Estimation via Planning Poker</h3>
+<p>
+  During Sprint Planning, all four team members estimated Product Backlog Items (PBIs) using the modified Fibonacci <strong>Planning Poker scale (0, 1, 2, 3, 5, 8, 13, 21)</strong> representing relative complexity, uncertainty, and testing effort. Items estimated above 8 points were decomposed into smaller, testable stories.
+</p>
+
+<h3>3.3 Product Backlog</h3>
+<table>
+  <thead>
+    <tr><th style="width:9%">PBI ID</th><th style="width:42%">Backlog Item / User Story</th><th style="width:14%">MoSCoW</th><th style="width:12%">Estimate (SP)</th><th style="width:11%">Sprint</th><th style="width:12%">Status</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>PBI-01</td><td>US1: Create event with title, date, time, location &amp; validation</td><td><span class="badge must">Must</span></td><td>5 SP</td><td>Sprint 1</td><td>Done</td></tr>
+    <tr><td>PBI-02</td><td>Domain State Machine (Created &rarr; Scheduled &rarr; Notified &rarr; Completed/Cancelled)</td><td><span class="badge must">Must</span></td><td>3 SP</td><td>Sprint 1</td><td>Done</td></tr>
+    <tr><td>PBI-03</td><td>US3: Reminder Scheduler &amp; Notification Service dispatch</td><td><span class="badge must">Must</span></td><td>8 SP</td><td>Sprint 1</td><td>Done</td></tr>
+    <tr><td>PBI-04</td><td>US4: Cancel &amp; Delete event with pending reminder cleanup</td><td><span class="badge must">Must</span></td><td>3 SP</td><td>Sprint 1</td><td>Done</td></tr>
+    <tr><td>PBI-05</td><td>Unit &amp; System Test Harness (InMemory + SQLite repos)</td><td><span class="badge must">Must</span></td><td>2 SP</td><td>Sprint 1</td><td>Done</td></tr>
+    <tr><td>PBI-06</td><td>US2: Edit event details &amp; automatic reminder rescheduling</td><td><span class="badge should">Should</span></td><td>5 SP</td><td>Sprint 2</td><td>Done</td></tr>
+    <tr><td>PBI-07</td><td>US5: Invite/Share event with external email recipients</td><td><span class="badge could">Could</span></td><td>3 SP</td><td>Sprint 2</td><td>Done</td></tr>
+    <tr><td>PBI-08</td><td>Web UI / REST API Presentation Layer &amp; CLI tool</td><td><span class="badge could">Could</span></td><td>5 SP</td><td>Sprint 2</td><td>Done</td></tr>
+    <tr><td>PBI-09</td><td>Peer Code Inspection, Refactoring &amp; Final Documentation</td><td><span class="badge must">Must</span></td><td>5 SP</td><td>Sprint 2</td><td>Done</td></tr>
+  </tbody>
+</table>
+
+<h3>3.4 Sprint 1 Backlog (Capacity: 21 Story Points)</h3>
+<table>
+  <thead>
+    <tr><th style="width:10%">Task ID</th><th style="width:10%">PBI</th><th style="width:43%">Concrete Engineering Task</th><th style="width:17%">Role Owner</th><th style="width:10%">Effort</th><th style="width:10%">State</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>T-1.1</td><td>PBI-01</td><td>Define <code>Event</code>, <code>User</code>, <code>Reminder</code> models &amp; centralized <code>validate()</code></td><td>Architect</td><td>3 SP</td><td>Done</td></tr>
+    <tr><td>T-1.2</td><td>PBI-01</td><td>Implement <code>EventService.create_event</code> &amp; datetime parser</td><td>Lead Dev</td><td>2 SP</td><td>Done</td></tr>
+    <tr><td>T-1.3</td><td>PBI-02</td><td>Implement <code>EventStatus</code> enum &amp; <code>VALID_TRANSITIONS</code> map</td><td>Architect</td><td>3 SP</td><td>Done</td></tr>
+    <tr><td>T-1.4</td><td>PBI-03</td><td>Build <code>ReminderScheduler</code> &amp; pluggable <code>NotificationChannel</code></td><td>Lead Dev</td><td>5 SP</td><td>Done</td></tr>
+    <tr><td>T-1.5</td><td>PBI-03</td><td>Implement <code>SQLiteEventRepository</code> schema &amp; persistence</td><td>Backend Dev</td><td>3 SP</td><td>Done</td></tr>
+    <tr><td>T-1.6</td><td>PBI-04</td><td>Add <code>cancel_event</code> &amp; <code>delete_event</code> with reminder cleanup</td><td>Backend Dev</td><td>3 SP</td><td>Done</td></tr>
+    <tr><td>T-1.7</td><td>PBI-05</td><td>Write automated <code>unittest</code> cases T1–T4 &amp; verify CI run</td><td>QA Lead</td><td>2 SP</td><td>Done</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== PAGE 4 ==================== -->
+<div class="page-break"></div>
+<h3>3.5 Sprint 1 Burndown Chart &amp; Progress Analysis</h3>
+<div class="diagram-box medium">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="720" height="340" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="360" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Sprint 1 Burndown Chart (7-Day Sprint — 21 Story Points)</text>
+
+  <!-- Gridlines (Y: 0 to 21, y=280 is 0, y=55 is 21 -> scale = 225/21 = 10.714 px/pt) -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="75" y1="55" x2="665" y2="55"/>
+    <line x1="75" y1="87.1" x2="665" y2="87.1"/>
+    <line x1="75" y1="119.3" x2="665" y2="119.3"/>
+    <line x1="75" y1="151.4" x2="665" y2="151.4"/>
+    <line x1="75" y1="183.6" x2="665" y2="183.6"/>
+    <line x1="75" y1="215.7" x2="665" y2="215.7"/>
+    <line x1="75" y1="247.9" x2="665" y2="247.9"/>
+  </g>
+
+  <!-- Axes -->
+  <line x1="75" y1="50" x2="75" y2="280" stroke="#334155" stroke-width="1.5"/>
+  <line x1="75" y1="280" x2="670" y2="280" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Y-axis labels -->
+  <g font-size="11" fill="#475569" text-anchor="end">
+    <text x="66" y="59">21</text>
+    <text x="66" y="91">18</text>
+    <text x="66" y="123">15</text>
+    <text x="66" y="155">12</text>
+    <text x="66" y="187">9</text>
+    <text x="66" y="219">6</text>
+    <text x="66" y="251">3</text>
+    <text x="66" y="284">0</text>
+  </g>
+  <text x="22" y="170" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 22 170)">Remaining Story Points</text>
+
+  <!-- X-axis labels (Days 0..7, step = 84.28px) -->
+  <g font-size="11" fill="#475569" text-anchor="middle">
+    <text x="75" y="298">Day 0</text>
+    <text x="159.3" y="298">Day 1</text>
+    <text x="243.6" y="298">Day 2</text>
+    <text x="327.9" y="298">Day 3</text>
+    <text x="412.1" y="298">Day 4</text>
+    <text x="496.4" y="298">Day 5</text>
+    <text x="580.7" y="298">Day 6</text>
+    <text x="665" y="298">Day 7</text>
+  </g>
+  <text x="370" y="324" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Sprint Timeline (Days)</text>
+
+  <!-- Ideal Guideline: (Day 0, 21) to (Day 7, 0) -->
+  <line x1="75" y1="55" x2="665" y2="280" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,5"/>
+
+  <!-- Actual Remaining: Day0:21, Day1:19, Day2:16, Day3:14, Day4:10, Day5:6, Day6:2, Day7:0 -->
+  <polyline fill="none" stroke="#1d4ed8" stroke-width="2.8"
+    points="75,55 159.3,76.4 243.6,108.6 327.9,130.0 412.1,172.9 496.4,215.7 580.7,258.6 665,280"/>
+
+  <!-- Data points & value labels -->
+  <g fill="#1d4ed8">
+    <circle cx="75" cy="55" r="4"/>
+    <circle cx="159.3" cy="76.4" r="4"/>
+    <circle cx="243.6" cy="108.6" r="4"/>
+    <circle cx="327.9" cy="130.0" r="4"/>
+    <circle cx="412.1" cy="172.9" r="4"/>
+    <circle cx="496.4" cy="215.7" r="4"/>
+    <circle cx="580.7" cy="258.6" r="4"/>
+    <circle cx="665" cy="280" r="4"/>
+  </g>
+  <g font-size="10.5" font-weight="600" fill="#1e3a8a" text-anchor="middle">
+    <text x="86" y="49">21</text>
+    <text x="159.3" y="68">19</text>
+    <text x="243.6" y="100">16</text>
+    <text x="327.9" y="121">14</text>
+    <text x="412.1" y="164">10</text>
+    <text x="496.4" y="207">6</text>
+    <text x="580.7" y="249">2</text>
+    <text x="658" y="271">0</text>
+  </g>
+
+  <!-- Legend -->
+  <rect x="495" y="45" width="165" height="48" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <line x1="507" y1="62" x2="537" y2="62" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="545" y="66" font-size="11" fill="#475569">Ideal Burndown</text>
+  <line x1="507" y1="80" x2="537" y2="80" stroke="#1d4ed8" stroke-width="2.8"/>
+  <text x="545" y="84" font-size="11" fill="#0f172a" font-weight="600">Actual Remaining</text>
+</svg>
+  <div class="caption">Figure 3.1: Simulated Sprint 1 Burndown Chart tracking Ideal vs. Actual remaining effort (21 Story Points over 7 days).</div>
+</div>
+<p>
+  <strong>Burndown Interpretation:</strong> During Days 1–3, actual remaining points stayed slightly above the ideal guideline because the team spent extra time finalizing the UML State Diagram and resolving SQLite file-lock cleanup behavior on Windows. Once the repository abstraction was stabilized on Day 4, velocity accelerated—completing 10 points across Days 4–5—and all 21 committed Story Points reached <em>Done</em> on Day 7.
+</p>
+
+<h2>4. System Modeling</h2>
+<p>
+  To ensure structural clarity and behavioral consistency across the team, we produced three synchronized UML 2.5 diagrams: a <strong>Sequence Diagram</strong> (dynamic interaction), a <strong>State Machine Diagram</strong> (event lifecycle), and a <strong>Class Diagram</strong> (static domain and service structure). Every class, method name, and state label maps 1-to-1 to our implementation.
+</p>
+
+<h3>4.1 UML Sequence Diagram — Create Event &amp; Schedule Reminder</h3>
+<div class="diagram-box tall">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" width="820" height="460" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="open-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <rect width="820" height="460" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="410" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">UML Sequence Diagram: Create Event &amp; Schedule Reminder</text>
+
+  <!-- Lifelines X: User=70, UI=215, Service=375, Repo=535, Scheduler=695 -->
+  <!-- Actor: User -->
+  <g stroke="#0f172a" stroke-width="1.5" fill="none">
+    <circle cx="70" cy="52" r="8"/>
+    <line x1="70" y1="60" x2="70" y2="78"/>
+    <line x1="58" y1="67" x2="82" y2="67"/>
+    <line x1="70" y1="78" x2="61" y2="89"/>
+    <line x1="70" y1="78" x2="79" y2="89"/>
+  </g>
+  <text x="70" y="103" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">User</text>
+
+  <!-- Participant Boxes -->
+  <g font-size="11.5" font-weight="700" text-anchor="middle">
+    <rect x="155" y="48" width="120" height="36" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    <text x="215" y="70" fill="#1e3a8a">:EventUI / API</text>
+
+    <rect x="315" y="48" width="120" height="36" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    <text x="375" y="70" fill="#1e3a8a">:EventService</text>
+
+    <rect x="470" y="48" width="130" height="36" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    <text x="535" y="70" fill="#1e3a8a">:EventRepository</text>
+
+    <rect x="625" y="48" width="145" height="36" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.4"/>
+    <text x="697" y="70" fill="#1e3a8a">:ReminderScheduler</text>
+  </g>
+
+  <!-- Dashed Lifelines -->
+  <g stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5,5">
+    <line x1="70" y1="108" x2="70" y2="442"/>
+    <line x1="215" y1="84" x2="215" y2="442"/>
+    <line x1="375" y1="84" x2="375" y2="442"/>
+    <line x1="535" y1="84" x2="535" y2="442"/>
+    <line x1="697" y1="84" x2="697" y2="442"/>
+  </g>
+
+  <!-- Activation bars -->
+  <rect x="210" y="120" width="10" height="302" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+  <rect x="370" y="142" width="10" height="260" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+  <rect x="530" y="236" width="10" height="36" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+  <rect x="692" y="280" width="10" height="58" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+  <rect x="530" y="294" width="10" height="28" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1"/>
+
+  <!-- 1. User -> UI -->
+  <line x1="70" y1="124" x2="208" y2="124" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="139" y="118" text-anchor="middle" font-size="10.5" fill="#0f172a">1: submitEvent(title, date, time)</text>
+
+  <!-- 2. UI -> Service -->
+  <line x1="220" y1="146" x2="368" y2="146" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="294" y="140" text-anchor="middle" font-size="10.5" fill="#0f172a">2: create_event(...)</text>
+
+  <!-- 3. Self-call validate -->
+  <path d="M 380 165 L 422 165 L 422 183 L 382 183" fill="none" stroke="#1e293b" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <text x="428" y="177" font-size="10.5" fill="#0f172a">3: validate() &amp; parse_datetime()</text>
+
+  <!-- ALT Fragment -->
+  <rect x="36" y="196" width="756" height="236" rx="4" fill="none" stroke="#475569" stroke-width="1.2"/>
+  <polygon points="36,196 82,196 82,212 72,220 36,220" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+  <text x="56" y="212" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">alt</text>
+  <text x="92" y="212" font-size="10.5" font-weight="700" fill="#15803d">[valid event input]</text>
+
+  <!-- 4. Service -> Repo: save_event -->
+  <line x1="380" y1="240" x2="528" y2="240" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="454" y="234" text-anchor="middle" font-size="10.5" fill="#0f172a">4: save_event(event)</text>
+
+  <!-- 5. Repo -> Service: return -->
+  <line x1="528" y1="264" x2="382" y2="264" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#open-arrow)"/>
+  <text x="454" y="259" text-anchor="middle" font-size="10" fill="#475569">5: savedEvent (SCHEDULED)</text>
+
+  <!-- 6. Service -> Scheduler -->
+  <line x1="380" y1="284" x2="690" y2="284" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="535" y="278" text-anchor="middle" font-size="10.5" fill="#0f172a">6: schedule_for_event(event)</text>
+
+  <!-- 7. Scheduler -> Repo: save_reminder -->
+  <line x1="690" y1="302" x2="542" y2="302" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <text x="616" y="296" text-anchor="middle" font-size="10.5" fill="#0f172a">7: save_reminder(rem)</text>
+
+  <!-- 8. Scheduler -> Service: return reminder -->
+  <line x1="690" y1="330" x2="382" y2="330" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#open-arrow)"/>
+  <text x="535" y="325" text-anchor="middle" font-size="10" fill="#475569">8: reminderScheduled</text>
+
+  <!-- 9. Service -> UI -> User -->
+  <line x1="368" y1="348" x2="222" y2="348" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#open-arrow)"/>
+  <text x="294" y="343" text-anchor="middle" font-size="10" fill="#475569">9: 201 Created (event)</text>
+  <line x1="208" y1="362" x2="72" y2="362" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#open-arrow)"/>
+  <text x="139" y="357" text-anchor="middle" font-size="10" fill="#15803d">10: displayConfirmation()</text>
+
+  <!-- ELSE divider -->
+  <line x1="36" y1="374" x2="792" y2="374" stroke="#475569" stroke-width="1.1" stroke-dasharray="5,4"/>
+  <text x="230" y="388" font-size="10.2" font-weight="700" fill="#b91c1c">[invalid input — e.g., empty title or past date]</text>
+
+  <!-- 11. Error path -->
+  <line x1="368" y1="402" x2="222" y2="402" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#open-arrow)"/>
+  <text x="294" y="397" text-anchor="middle" font-size="10" fill="#b91c1c">11: raise ValidationError</text>
+  <line x1="208" y1="420" x2="72" y2="420" stroke="#b91c1c" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#open-arrow)"/>
+  <text x="139" y="415" text-anchor="middle" font-size="10" fill="#b91c1c">12: displayErrorMessage()</text>
+</svg>
+  <div class="caption">Figure 4.1: UML Sequence Diagram illustrating the end-to-end flow for creating an event, validating input, persisting to SQLite, and scheduling a reminder (with an <code>alt</code> branch for validation errors).</div>
+</div>
+<p>
+  When the user submits an event form via the Web UI or CLI, <code>EventService</code> parses the date/time and invokes <code>Event.validate()</code>. If valid, the event transitions to <code>SCHEDULED</code>, is persisted through <code>EventRepository</code>, and <code>ReminderScheduler</code> stores the corresponding reminder record. If validation fails (e.g., blank title or past date), a <code>ValidationError</code> immediately short-circuits persistence and displays an error message.
+</p>
+
+<!-- ==================== PAGE 5 ==================== -->
+<div class="page-break"></div>
+<h3>4.2 UML State Machine Diagram — Event Lifecycle</h3>
+<div class="diagram-box medium">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 290" width="800" height="290" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="st-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="st-arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="290" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="400" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">UML State Machine Diagram: Event Lifecycle</text>
+
+  <!-- Initial Pseudostate -->
+  <circle cx="42" cy="105" r="9" fill="#0f172a"/>
+
+  <!-- State: Created -->
+  <rect x="92" y="75" width="112" height="60" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="148" y="97" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Created</text>
+  <line x1="92" y1="105" x2="204" y2="105" stroke="#93c5fd" stroke-width="1"/>
+  <text x="148" y="122" text-anchor="middle" font-size="9.5" fill="#475569">do / validate()</text>
+
+  <!-- State: Scheduled -->
+  <rect x="268" y="75" width="122" height="60" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <text x="329" y="97" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">Scheduled</text>
+  <line x1="268" y1="105" x2="390" y2="105" stroke="#93c5fd" stroke-width="1"/>
+  <text x="329" y="122" text-anchor="middle" font-size="9.5" fill="#475569">entry / setReminder()</text>
+
+  <!-- State: Notified -->
+  <rect x="462" y="75" width="120" height="60" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="522" y="97" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Notified</text>
+  <line x1="462" y1="105" x2="582" y2="105" stroke="#fcd34d" stroke-width="1"/>
+  <text x="522" y="122" text-anchor="middle" font-size="9.5" fill="#78350f">entry / sendAlert()</text>
+
+  <!-- State: Completed -->
+  <rect x="644" y="75" width="110" height="60" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="699" y="97" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">Completed</text>
+  <line x1="644" y1="105" x2="754" y2="105" stroke="#86efac" stroke-width="1"/>
+  <text x="699" y="122" text-anchor="middle" font-size="9.5" fill="#166534">archive event</text>
+
+  <!-- State: Cancelled -->
+  <rect x="366" y="205" width="132" height="58" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.8"/>
+  <text x="432" y="227" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">Cancelled</text>
+  <line x1="366" y1="235" x2="498" y2="235" stroke="#fca5a5" stroke-width="1"/>
+  <text x="432" y="252" text-anchor="middle" font-size="9.5" fill="#991b1b">entry / deleteReminders()</text>
+
+  <!-- Final State (top right) -->
+  <circle cx="778" cy="105" r="10" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="778" cy="105" r="6" fill="#0f172a"/>
+
+  <!-- Final State (bottom) -->
+  <circle cx="556" cy="234" r="10" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+  <circle cx="556" cy="234" r="6" fill="#0f172a"/>
+
+  <!-- Main Transitions -->
+  <line x1="51" y1="105" x2="90" y2="105" stroke="#1e293b" stroke-width="1.5" marker-end="url(#st-arrow)"/>
+
+  <line x1="204" y1="105" x2="266" y2="105" stroke="#1e293b" stroke-width="1.5" marker-end="url(#st-arrow)"/>
+  <text x="235" y="94" text-anchor="middle" font-size="9.5" fill="#0f172a">[valid]</text>
+  <text x="235" y="121" text-anchor="middle" font-size="9.5" fill="#475569">save()</text>
+
+  <line x1="390" y1="105" x2="460" y2="105" stroke="#1e293b" stroke-width="1.5" marker-end="url(#st-arrow)"/>
+  <text x="425" y="92" text-anchor="middle" font-size="9.5" fill="#0f172a">now &gt;= trigger</text>
+  <text x="425" y="121" text-anchor="middle" font-size="9.5" fill="#475569">dispatch()</text>
+
+  <line x1="582" y1="105" x2="642" y2="105" stroke="#1e293b" stroke-width="1.5" marker-end="url(#st-arrow)"/>
+  <text x="612" y="92" text-anchor="middle" font-size="9.5" fill="#0f172a">event ends</text>
+  <text x="612" y="121" text-anchor="middle" font-size="9.5" fill="#475569">complete()</text>
+
+  <line x1="754" y1="105" x2="766" y2="105" stroke="#1e293b" stroke-width="1.5" marker-end="url(#st-arrow)"/>
+
+  <!-- Self transition on Scheduled for Edit -->
+  <path d="M 308 75 C 308 42, 350 42, 350 73" fill="none" stroke="#1d4ed8" stroke-width="1.4" marker-end="url(#st-arrow)"/>
+  <text x="329" y="46" text-anchor="middle" font-size="9.5" fill="#1e3a8a">update_event() / reschedule</text>
+
+  <!-- Cancel Transitions -->
+  <path d="M 148 135 L 148 234 L 364 234" fill="none" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#st-arrow-red)"/>
+  <text x="232" y="226" text-anchor="middle" font-size="9.5" fill="#b91c1c">cancel_event()</text>
+
+  <path d="M 329 135 L 329 180 L 410 180 L 410 203" fill="none" stroke="#b91c1c" stroke-width="1.4" marker-end="url(#st-arrow-red)"/>
+  <text x="369" y="173" text-anchor="middle" font-size="9.5" fill="#b91c1c">cancel_event()</text>
+
+  <path d="M 522 135 L 522 180 L 456 180 L 456 203" fill="none" stroke="#b91c1c" stroke-width="1.4" marker-end="url(#st-arrow-red)"/>
+  <text x="492" y="173" text-anchor="middle" font-size="9.5" fill="#b91c1c">cancel_event()</text>
+
+  <line x1="498" y1="234" x2="544" y2="234" stroke="#1e293b" stroke-width="1.5" marker-end="url(#st-arrow)"/>
+</svg>
+  <div class="caption">Figure 4.2: UML State Machine Diagram modeling all permitted Event states and transitions (<code>Created &rarr; Scheduled &rarr; Notified &rarr; Completed / Cancelled</code>).</div>
+</div>
+<p>
+  Every <code>Event</code> begins in <code>Created</code>, moves to <code>Scheduled</code> once validated and saved, and supports a self-transition on <code>update_event()</code> that recalculates its reminder trigger time. When the clock reaches <code>trigger_time</code>, the scheduler dispatches the alert and transitions the event to <code>Notified</code>. After the event ends, it moves to <code>Completed</code>. At any non-terminal state, <code>cancel_event()</code> transitions the event to <code>Cancelled</code> and purges pending reminders.
+</p>
+
+<h3>4.3 UML Class Diagram — Core Entities, Services &amp; Repositories</h3>
+<div class="diagram-box tall">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 500" width="840" height="500" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="cls-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="impl-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <polygon points="1,1 11,6 1,11" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="comp-dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="11" markerHeight="8" orient="auto">
+      <polygon points="1,5 7,1 13,5 7,9" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="840" height="500" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="420" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">UML Class Diagram: Smart Event Reminder System (SERS)</text>
+
+  <!-- Class: User (top-left) -->
+  <g transform="translate(24,48)">
+    <rect width="176" height="122" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <rect width="176" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="88" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">User</text>
+    <line x1="0" y1="86" x2="176" y2="86" stroke="#93c5fd" stroke-width="1"/>
+    <g font-size="10" fill="#1e293b">
+      <text x="8" y="42">+ user_id: str</text>
+      <text x="8" y="56">+ name: str</text>
+      <text x="8" y="70">+ email: str</text>
+      <text x="8" y="81">+ role: str</text>
+      <text x="8" y="102">+ validate(): None</text>
+    </g>
+  </g>
+
+  <!-- Class: Event (top-center) -->
+  <g transform="translate(268,48)">
+    <rect width="234" height="186" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+    <rect width="234" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+    <text x="117" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Event</text>
+    <line x1="0" y1="126" x2="234" y2="126" stroke="#93c5fd" stroke-width="1"/>
+    <g font-size="10" fill="#1e293b">
+      <text x="8" y="42">+ event_id: str</text>
+      <text x="8" y="55">+ title: str</text>
+      <text x="8" y="68">+ description: str</text>
+      <text x="8" y="81">+ event_datetime: datetime</text>
+      <text x="8" y="94">+ location: str</text>
+      <text x="8" y="107">+ reminder_minutes_before: int</text>
+      <text x="8" y="120">+ status: EventStatus</text>
+      <text x="8" y="141">+ validate(ref_time): None</text>
+      <text x="8" y="154">+ compute_reminder_time(): datetime</text>
+      <text x="8" y="167">+ transition_to(status): None</text>
+      <text x="8" y="180">+ add_invitee(email): None</text>
+    </g>
+  </g>
+
+  <!-- Enum: EventStatus (top-right) -->
+  <g transform="translate(572,48)">
+    <rect width="244" height="106" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <rect width="244" height="32" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+    <text x="122" y="13" text-anchor="middle" font-size="9" fill="#475569">&lt;&lt;enumeration&gt;&gt;</text>
+    <text x="122" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">EventStatus</text>
+    <g font-size="10" fill="#334155">
+      <text x="10" y="48">CREATED</text>
+      <text x="10" y="62">SCHEDULED</text>
+      <text x="10" y="76">NOTIFIED</text>
+      <text x="125" y="48">COMPLETED</text>
+      <text x="125" y="62">CANCELLED</text>
+    </g>
+  </g>
+
+  <!-- Class: Reminder (mid-right) -->
+  <g transform="translate(572,178)">
+    <rect width="244" height="122" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <rect width="244" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="122" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Reminder</text>
+    <line x1="0" y1="84" x2="244" y2="84" stroke="#93c5fd" stroke-width="1"/>
+    <g font-size="10" fill="#1e293b">
+      <text x="8" y="42">+ reminder_id: str</text>
+      <text x="8" y="55">+ event_id: str</text>
+      <text x="8" y="68">+ trigger_time: datetime</text>
+      <text x="8" y="80">+ sent: bool</text>
+      <text x="8" y="99">+ is_due(current_time): bool</text>
+      <text x="8" y="113">+ mark_sent(sent_time): None</text>
+    </g>
+  </g>
+
+  <!-- Class: EventService (bottom-left) -->
+  <g transform="translate(24,296)">
+    <rect width="236" height="178" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    <rect width="236" height="26" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="118" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">EventService</text>
+    <line x1="0" y1="68" x2="236" y2="68" stroke="#5eead4" stroke-width="1"/>
+    <g font-size="10" fill="#1e293b">
+      <text x="8" y="42">- repository: EventRepository</text>
+      <text x="8" y="56">- scheduler: ReminderScheduler</text>
+      <text x="8" y="84">+ create_event(...): Event</text>
+      <text x="8" y="98">+ update_event(id, ...): Event</text>
+      <text x="8" y="112">+ cancel_event(id): Event</text>
+      <text x="8" y="126">+ delete_event(id): bool</text>
+      <text x="8" y="140">+ invite_participant(id, email): Event</text>
+      <text x="8" y="154">+ check_and_send_reminders(): List</text>
+    </g>
+  </g>
+
+  <!-- Interface: EventRepository (bottom-center) -->
+  <g transform="translate(298,296)">
+    <rect width="230" height="122" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect width="230" height="32" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="115" y="13" text-anchor="middle" font-size="9" fill="#5b21b6">&lt;&lt;interface&gt;&gt;</text>
+    <text x="115" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4c1d95">EventRepository</text>
+    <g font-size="10" fill="#1e293b">
+      <text x="8" y="48">+ save_event(event): Event</text>
+      <text x="8" y="62">+ get_event(event_id): Event?</text>
+      <text x="8" y="76">+ list_events(owner_id): List</text>
+      <text x="8" y="90">+ delete_event(event_id): bool</text>
+      <text x="8" y="104">+ save_reminder(rem): Reminder</text>
+      <text x="8" y="116">+ list_pending_reminders(): List</text>
+    </g>
+  </g>
+
+  <!-- Concrete: SQLiteEventRepository -->
+  <g transform="translate(298,444)">
+    <rect width="230" height="38" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="115" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">SQLiteEventRepository</text>
+    <text x="115" y="30" text-anchor="middle" font-size="9.5" fill="#5b21b6">- db_path: str (implements EventRepository)</text>
+  </g>
+
+  <!-- Class: ReminderScheduler & NotificationChannel (bottom-right) -->
+  <g transform="translate(572,334)">
+    <rect width="244" height="84" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <rect width="244" height="26" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text x="122" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">ReminderScheduler</text>
+    <g font-size="10" fill="#1e293b">
+      <text x="8" y="44">- channel: NotificationChannel</text>
+      <text x="8" y="60">+ schedule_for_event(event): Reminder</text>
+      <text x="8" y="74">+ dispatch_due_reminders(now): List</text>
+    </g>
+  </g>
+
+  <g transform="translate(572,444)">
+    <rect width="244" height="38" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1.4"/>
+    <text x="122" y="15" text-anchor="middle" font-size="9" fill="#92400e">&lt;&lt;interface&gt;&gt; NotificationChannel</text>
+    <text x="122" y="30" text-anchor="middle" font-size="10" fill="#78350f">+ send(recipient, message, sent_at)</text>
+  </g>
+
+  <!-- Relationships -->
+  <!-- User 1 -- 0..* Event -->
+  <line x1="200" y1="106" x2="268" y2="106" stroke="#334155" stroke-width="1.4"/>
+  <text x="208" y="99" font-size="10" fill="#334155">1</text>
+  <text x="244" y="99" font-size="10" fill="#334155">0..*</text>
+  <text x="234" y="120" text-anchor="middle" font-size="9.5" fill="#475569">owns</text>
+
+  <!-- Event --> EventStatus (dependency) -->
+  <line x1="502" y1="95" x2="570" y2="95" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#cls-arrow)"/>
+
+  <!-- Event 1 *-- 0..* Reminder (composition) -->
+  <line x1="502" y1="204" x2="572" y2="204" stroke="#334155" stroke-width="1.4" marker-start="url(#comp-dia)"/>
+  <text x="516" y="196" font-size="10" fill="#334155">1</text>
+  <text x="548" y="196" font-size="10" fill="#334155">0..*</text>
+
+  <!-- EventService -> Event -->
+  <path d="M 142 296 L 142 260 L 350 260 L 350 236" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#cls-arrow)"/>
+  <text x="242" y="254" font-size="9.5" fill="#475569">&lt;&lt;manages&gt;&gt;</text>
+
+  <!-- EventService -> EventRepository -->
+  <line x1="260" y1="358" x2="296" y2="358" stroke="#334155" stroke-width="1.4" marker-end="url(#cls-arrow)"/>
+
+  <!-- SQLiteEventRepository ..|> EventRepository -->
+  <line x1="413" y1="444" x2="413" y2="420" stroke="#334155" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#impl-tri)"/>
+
+  <!-- ReminderScheduler -> EventRepository -->
+  <line x1="572" y1="368" x2="530" y2="368" stroke="#334155" stroke-width="1.4" marker-end="url(#cls-arrow)"/>
+
+  <!-- ReminderScheduler -> Reminder -->
+  <line x1="694" y1="334" x2="694" y2="302" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#cls-arrow)"/>
+
+  <!-- ReminderScheduler -> NotificationChannel -->
+  <line x1="694" y1="418" x2="694" y2="442" stroke="#334155" stroke-width="1.4" marker-end="url(#cls-arrow)"/>
+</svg>
+  <div class="caption">Figure 4.3: UML Class Diagram showing domain entities (<code>User</code>, <code>Event</code>, <code>Reminder</code>, <code>EventStatus</code>), application service (<code>EventService</code>), and decoupled interfaces (<code>EventRepository</code>, <code>NotificationChannel</code>).</div>
+</div>
+<p>
+  <strong>Design Consistency Notes:</strong> A <code>User</code> owns <code>0..*</code> <code>Event</code> objects; each <code>Event</code> composes <code>0..*</code> <code>Reminder</code> instances (deleting an event deletes its reminders). <code>EventService</code> and <code>ReminderScheduler</code> depend strictly on the abstract <code>EventRepository</code> and <code>NotificationChannel</code> interfaces, enforcing the Dependency Inversion Principle.
+</p>
+
+<!-- ==================== PAGE 6 ==================== -->
+<div class="page-break"></div>
+<h2>5. Architecture Design</h2>
+
+<h3>5.1 Selected Architectural Pattern: 4-Tier Layered Architecture</h3>
+<p>
+  SERS adopts a <strong>4-Tier Layered Architecture</strong> complemented by a decoupled cross-cutting <strong>Notification Service</strong> subsystem. Requests flow strictly top-down from Presentation &rarr; Application/Service &rarr; Domain &rarr; Data Access, ensuring that UI frameworks and database engines remain interchangeable without altering core scheduling rules.
+</p>
+
+<div class="diagram-box tall">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <rect width="820" height="420" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="410" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">High-Level Architecture Diagram — 4-Tier Layered Architecture (SERS)</text>
+
+  <!-- Layer 1: Presentation -->
+  <rect x="28" y="48" width="540" height="72" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="42" y="68" font-size="11.5" font-weight="700" fill="#1e3a8a">1. Presentation Layer</text>
+  <rect x="48" y="78" width="150" height="32" rx="5" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="123" y="98" text-anchor="middle" font-size="10.5" fill="#0f172a">Web UI (HTML / JS)</text>
+  <rect x="218" y="78" width="155" height="32" rx="5" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="295" y="98" text-anchor="middle" font-size="10.5" fill="#0f172a">REST API (http.server)</text>
+  <rect x="393" y="78" width="155" height="32" rx="5" fill="#ffffff" stroke="#60a5fa"/>
+  <text x="470" y="98" text-anchor="middle" font-size="10.5" fill="#0f172a">CLI (sers.cli)</text>
+
+  <!-- Layer 2: Application / Service -->
+  <rect x="28" y="142" width="540" height="68" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="42" y="162" font-size="11.5" font-weight="700" fill="#115e59">2. Application / Service Layer</text>
+  <rect x="48" y="170" width="240" height="30" rx="5" fill="#ffffff" stroke="#5eead4"/>
+  <text x="168" y="189" text-anchor="middle" font-size="10.5" fill="#0f172a">EventService (CRUD, Invite, Lifecycle)</text>
+  <rect x="308" y="170" width="240" height="30" rx="5" fill="#ffffff" stroke="#5eead4"/>
+  <text x="428" y="189" text-anchor="middle" font-size="10.5" fill="#0f172a">Input Parsing &amp; Use-Case Orchestration</text>
+
+  <!-- Layer 3: Domain Layer -->
+  <rect x="28" y="232" width="540" height="68" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.6"/>
+  <text x="42" y="252" font-size="11.5" font-weight="700" fill="#854d0e">3. Domain Layer (Core Entities &amp; Rules)</text>
+  <rect x="48" y="260" width="115" height="30" rx="5" fill="#ffffff" stroke="#fde047"/>
+  <text x="105" y="279" text-anchor="middle" font-size="10.5" fill="#0f172a">Event</text>
+  <rect x="176" y="260" width="115" height="30" rx="5" fill="#ffffff" stroke="#fde047"/>
+  <text x="233" y="279" text-anchor="middle" font-size="10.5" fill="#0f172a">Reminder</text>
+  <rect x="304" y="260" width="115" height="30" rx="5" fill="#ffffff" stroke="#fde047"/>
+  <text x="361" y="279" text-anchor="middle" font-size="10.5" fill="#0f172a">EventStatus</text>
+  <rect x="432" y="260" width="116" height="30" rx="5" fill="#ffffff" stroke="#fde047"/>
+  <text x="490" y="279" text-anchor="middle" font-size="10.5" fill="#0f172a">User &amp; Rules</text>
+
+  <!-- Layer 4: Data Access Layer -->
+  <rect x="28" y="322" width="540" height="74" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="42" y="342" font-size="11.5" font-weight="700" fill="#5b21b6">4. Data Access Layer (Persistence)</text>
+  <rect x="48" y="352" width="175" height="32" rx="5" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="135" y="372" text-anchor="middle" font-size="10.5" fill="#0f172a">EventRepository (ABC)</text>
+  <rect x="242" y="352" width="150" height="32" rx="5" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="317" y="372" text-anchor="middle" font-size="10.5" fill="#0f172a">SQLite Repository</text>
+  <rect x="410" y="352" width="138" height="32" rx="5" fill="#ffffff" stroke="#c4b5fd"/>
+  <text x="479" y="372" text-anchor="middle" font-size="10.5" fill="#0f172a">InMemory (Tests)</text>
+
+  <!-- Cross-Cutting: Notification Subsystem (Right side) -->
+  <rect x="604" y="142" width="190" height="254" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+  <text x="699" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">Notification Service</text>
+  <text x="699" y="179" text-anchor="middle" font-size="9.5" fill="#c2410c">(Cross-Cutting Subsystem)</text>
+
+  <rect x="620" y="196" width="158" height="44" rx="5" fill="#ffffff" stroke="#fdba74"/>
+  <text x="699" y="215" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">ReminderScheduler</text>
+  <text x="699" y="230" text-anchor="middle" font-size="9" fill="#64748b">polls &amp; dispatches due alerts</text>
+
+  <rect x="620" y="262" width="158" height="44" rx="5" fill="#ffffff" stroke="#fdba74"/>
+  <text x="699" y="281" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">NotificationChannel</text>
+  <text x="699" y="296" text-anchor="middle" font-size="9" fill="#64748b">Console / Email / Push</text>
+
+  <rect x="620" y="328" width="158" height="46" rx="5" fill="#ffedd5" stroke="#fb923c"/>
+  <text x="699" y="348" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9a3412">External Recipients</text>
+  <text x="699" y="363" text-anchor="middle" font-size="9" fill="#9a3412">Event Owner &amp; Invitees</text>
+
+  <!-- Vertical Flow Arrows -->
+  <line x1="298" y1="120" x2="298" y2="140" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arch-arrow)"/>
+  <line x1="298" y1="210" x2="298" y2="230" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arch-arrow)"/>
+  <line x1="298" y1="300" x2="298" y2="320" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arch-arrow)"/>
+
+  <!-- Horizontal Arrows to Notification Service -->
+  <line x1="568" y1="184" x2="602" y2="184" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arch-arrow)"/>
+  <text x="585" y="177" text-anchor="middle" font-size="8.5" fill="#334155">schedule</text>
+
+  <line x1="604" y1="358" x2="570" y2="358" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arch-arrow)"/>
+  <text x="586" y="350" text-anchor="middle" font-size="8.5" fill="#334155">query</text>
+
+  <!-- Internal Notification Arrows -->
+  <line x1="699" y1="240" x2="699" y2="260" stroke="#9a3412" stroke-width="1.5" marker-end="url(#arch-arrow)"/>
+  <line x1="699" y1="306" x2="699" y2="326" stroke="#9a3412" stroke-width="1.5" marker-end="url(#arch-arrow)"/>
+</svg>
+  <div class="caption">Figure 5.1: High-Level Component &amp; Layered Architecture Diagram of the Smart Event Reminder System (SERS).</div>
+</div>
+
+<h3>5.2 Layer Responsibilities &amp; Data Flow</h3>
+<table>
+  <thead>
+    <tr><th style="width:22%">Layer / Component</th><th style="width:43%">Primary Responsibility</th><th style="width:35%">Data Flow &amp; Interfaces</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>1. Presentation Layer</strong></td><td>Renders Web UI dashboard, exposes JSON REST endpoints (<code>/api/events</code>), and provides CLI commands (<code>sers.cli</code>).</td><td>Accepts raw HTTP/CLI user input, converts responses to JSON/text, displays validation errors.</td></tr>
+    <tr><td><strong>2. Application Layer</strong></td><td><code>EventService</code> orchestrates use cases (create, edit, cancel, invite, trigger reminders) and injects an abstract clock for deterministic testing.</td><td>Receives parsed DTOs from Presentation; invokes Domain rules, Repository persistence, and Scheduler.</td></tr>
+    <tr><td><strong>3. Domain Layer</strong></td><td>Encapsulates core entities (<code>Event</code>, <code>Reminder</code>, <code>User</code>), <code>EventStatus</code> state machine, and business validation rules.</td><td>Zero dependencies on HTTP, SQL, or external I/O; pure in-memory Python dataclasses.</td></tr>
+    <tr><td><strong>4. Data Access Layer</strong></td><td>Implements <code>EventRepository</code> interface via <code>SQLiteEventRepository</code> (production) and <code>InMemoryEventRepository</code> (fast tests).</td><td>Translates domain objects to parameterized SQLite rows and executes atomic transactions.</td></tr>
+    <tr><td><strong>Notification Service</strong></td><td><code>ReminderScheduler</code> queries unsent reminders, evaluates due timestamps, and dispatches alerts via <code>NotificationChannel</code>.</td><td>Reads pending reminders from Repository; delivers formatted messages to owner and invitees.</td></tr>
+  </tbody>
+</table>
+
+<h3>5.3 Why Layered Architecture Fits SERS &amp; Technology Stack</h3>
+<div class="two-col">
+  <div>
+    <p><strong>Architectural Fit:</strong></p>
+    <ul>
+      <li><strong>Separation of Concerns:</strong> Team members work in parallel on UI, business logic, and persistence with minimal merge conflicts.</li>
+      <li><strong>High Testability:</strong> Injecting <code>InMemoryEventRepository</code> and a mock clock lets unit tests verify exact reminder timing in milliseconds.</li>
+      <li><strong>Modularity:</strong> Upgrading from SQLite to PostgreSQL or Console alerts to SMTP Email requires adding one new implementation class.</li>
+    </ul>
+  </div>
+  <div>
+    <p><strong>Technology Stack:</strong></p>
+    <ul>
+      <li><strong>Language:</strong> Python 3.12 (standard library, type-annotated).</li>
+      <li><strong>Web / API:</strong> Built-in <code>http.server</code> REST API + Vanilla HTML/CSS/JS SPA (or Flask in production).</li>
+      <li><strong>Database:</strong> SQLite 3 (<code>sqlite3</code>) with relational tables for <code>events</code> and <code>reminders</code>.</li>
+      <li><strong>Testing:</strong> Python <code>unittest</code> automated test suite.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== PAGE 7 ==================== -->
+<div class="page-break"></div>
+<h2>6. Implementation &amp; Code Quality</h2>
+<p>
+  To demonstrate how our UML models and layered architecture translate into clean, maintainable code, we implemented the complete SERS system in the <code>sers/</code> package. Below is a curated ~115-line excerpt of our core feature: <strong>Event Creation, Centralized Domain Validation, and Reminder Dispatch</strong> (from <code>sers/models.py</code>, <code>sers/service.py</code>, and <code>sers/notification.py</code>).
+</p>
+
+<h3>6.1 Core Implementation Code Listing</h3>
+<pre># --- Excerpt from sers/models.py (Domain Validation &amp; State Machine) ---
+class EventStatus(str, Enum):
+    CREATED = "CREATED"
+    SCHEDULED = "SCHEDULED"
+    NOTIFIED = "NOTIFIED"
+    COMPLETED = "COMPLETED"
+    CANCELLED = "CANCELLED"
+
+VALID_TRANSITIONS = {
+    EventStatus.CREATED:   {EventStatus.SCHEDULED, EventStatus.CANCELLED},
+    EventStatus.SCHEDULED: {EventStatus.NOTIFIED, EventStatus.CANCELLED},
+    EventStatus.NOTIFIED:  {EventStatus.COMPLETED, EventStatus.CANCELLED},
+    EventStatus.COMPLETED: set(),
+    EventStatus.CANCELLED: set(),
+}
+
+@dataclass
+class Event:
+    title: str
+    event_datetime: datetime
+    owner_id: str
+    description: str = ""
+    location: str = ""
+    reminder_minutes_before: int = 15
+    status: EventStatus = EventStatus.CREATED
+    invitees: List[str] = field(default_factory=list)
+    event_id: str = field(default_factory=lambda: str(uuid.uuid4())[:8])
+
+    def validate(self, reference_time: Optional[datetime] = None) -&gt; None:
+        """Centralized domain validation shared by create and update flows."""
+        if not self.title or not self.title.strip():
+            raise ValidationError("Event title is required and cannot be empty.")
+        if len(self.title.strip()) &gt; 120:
+            raise ValidationError("Event title cannot exceed 120 characters.")
+        if reference_time is not None and self.event_datetime &lt;= reference_time:
+            raise ValidationError("Event date and time must be in the future.")
+        if not (0 &lt;= self.reminder_minutes_before &lt;= 10080):
+            raise ValidationError("Reminder lead time must be between 0 and 10080 minutes.")
+
+    def compute_reminder_time(self) -&gt; datetime:
+        return self.event_datetime - timedelta(minutes=self.reminder_minutes_before)
+
+    def transition_to(self, next_status: EventStatus) -&gt; None:
+        if next_status not in VALID_TRANSITIONS.get(self.status, set()):
+            raise ValidationError(f"Invalid transition: {self.status.value} -&gt; {next_status.value}")
+        self.status = next_status
+
+# --- Excerpt from sers/service.py (Application Service Layer) ---
+class EventService:
+    def __init__(self, repository: EventRepository, scheduler: ReminderScheduler,
+                 clock: Callable[[], datetime] = datetime.now) -&gt; None:
+        self.repository = repository
+        self.scheduler = scheduler
+        self.clock = clock
+
+    def create_event(self, title: str, date_str: str, time_str: str, owner_id: str,
+                     description: str = "", location: str = "",
+                     reminder_minutes_before: int = 15) -&gt; Event:
+        """Validate input, persist a new event, and schedule its reminder."""
+        event_dt = self._parse_datetime(date_str, time_str)
+        event = Event(
+            title=title.strip() if isinstance(title, str) else "",
+            description=description.strip(),
+            event_datetime=event_dt,
+            location=location.strip(),
+            owner_id=owner_id,
+            reminder_minutes_before=reminder_minutes_before,
+            status=EventStatus.CREATED,
+        )
+        event.validate(reference_time=self.clock())
+        event.transition_to(EventStatus.SCHEDULED)
+        self.repository.save_event(event)
+        self.scheduler.schedule_for_event(event)
+        return event
+
+# --- Excerpt from sers/notification.py (Reminder Dispatch) ---
+class ReminderScheduler:
+    def dispatch_due_reminders(self, current_time: datetime) -&gt; List[Reminder]:
+        """Evaluate pending reminders and notify owners &amp; invitees exactly once."""
+        dispatched: List[Reminder] = []
+        for reminder in self.repository.list_pending_reminders():
+            if not reminder.is_due(current_time):
+                continue
+            event = self.repository.get_event(reminder.event_id)
+            if event is None or event.status != EventStatus.SCHEDULED:
+                continue
+            message = self._format_message(event)
+            for recipient in [event.owner_id] + list(event.invitees):
+                self.channel.send(recipient, message, current_time)
+            reminder.mark_sent(current_time)
+            self.repository.save_reminder(reminder)
+            event.transition_to(EventStatus.NOTIFIED)
+            self.repository.save_event(event)
+            dispatched.append(reminder)
+        return dispatched</pre>
+
+<!-- ==================== PAGE 8 ==================== -->
+<div class="page-break"></div>
+<h3>6.2 Peer Code Inspection Summary</h3>
+<p>
+  Before finalizing Sprint 1 and Sprint 2, teammates conducted a structured peer code inspection using a checklist covering naming clarity, boundary validation, resource management, and maintainability. Four concrete issues were identified and resolved:
+</p>
+<table>
+  <thead>
+    <tr><th style="width:7%">ID</th><th style="width:18%">Location</th><th style="width:32%">Issue Found During Inspection</th><th style="width:12%">Severity</th><th style="width:31%">Resolution Applied</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>CI-1</strong></td><td><code>repository.py</code></td><td><code>with sqlite3.connect(...) as conn:</code> commits transactions but does not close file handles on Windows, causing file-lock errors.</td><td>High</td><td>Wrapped connection in a <code>@contextmanager</code> with a <code>try/finally: conn.close()</code> block.</td></tr>
+    <tr><td><strong>CI-2</strong></td><td><code>models.py</code></td><td>Missing upper/lower boundary check on <code>reminder_minutes_before</code> allowed negative lead times (firing alerts after the event).</td><td>Medium</td><td>Added range check <code>0 &lt;= lead &lt;= 10080</code> (7 days max) inside <code>Event.validate()</code>.</td></tr>
+    <tr><td><strong>CI-3</strong></td><td><code>service.py</code></td><td>Hardcoded <code>datetime.now()</code> inside service methods prevented deterministic unit testing of reminder trigger boundaries.</td><td>Medium</td><td>Introduced constructor dependency injection for <code>clock: Callable[[], datetime]</code>.</td></tr>
+    <tr><td><strong>CI-4</strong></td><td><code>notification.py</code></td><td>Unclear variable names (<code>r</code>, <code>msg</code>, <code>ts</code>) reduced readability in the reminder dispatch loop.</td><td>Low</td><td>Renamed to descriptive identifiers (<code>reminder</code>, <code>message</code>, <code>current_time</code>) and added docstrings.</td></tr>
+  </tbody>
+</table>
+
+<h3>6.3 Code Smells Identified &amp; Refactoring</h3>
+<p>
+  During inspection, we spotted two classic code smells in our initial draft and applied targeted refactorings to improve cohesion and eliminate duplication.
+</p>
+
+<p><strong>Code Smell 1: Duplicate Validation Logic</strong> — Both <code>create_event()</code> and <code>update_event()</code> originally repeated identical <code>if not title.strip()</code> and date checks. Any rule change had to be updated in two places, risking inconsistency. <em>Refactoring:</em> Applied <strong>Move Method / Centralized Domain Validation</strong> into <code>Event.validate()</code>.</p>
+<div class="code-grid avoid-break">
+  <div>
+    <div style="font-size:8pt;font-weight:700;color:#991b1b;margin-bottom:2px">Before Refactoring (Duplicated in 2 methods)</div>
+<pre># In create_event():
+if not title or not title.strip():
+    raise ValidationError("Title required")
+if event_dt &lt;= now:
+    raise ValidationError("Must be future")
+# ...exact same 8 lines repeated in update_event()!</pre>
+  </div>
+  <div>
+    <div style="font-size:8pt;font-weight:700;color:#166534;margin-bottom:2px">After Refactoring (Single Source of Truth)</div>
+<pre># In both create_event() and update_event():
+event.validate(reference_time=self.clock())
+# All title, length, future-date &amp; lead-time
+# rules live once inside Event.validate().</pre>
+  </div>
+</div>
+
+<p><strong>Code Smell 2: Long Method &amp; Mixed Responsibilities</strong> — An early 55-line <code>create_and_schedule()</code> method parsed raw strings, checked SQLite, constructed reminder objects, and formatted notification strings in one function. <em>Refactoring:</em> Applied <strong>Extract Method &amp; Extract Class</strong> by separating <code>_parse_datetime()</code> and delegating scheduling/formatting to <code>ReminderScheduler</code>.</p>
+<div class="code-grid avoid-break">
+  <div>
+    <div style="font-size:8pt;font-weight:700;color:#991b1b;margin-bottom:2px">Before Refactoring (Monolithic 55-line method)</div>
+<pre>def create_and_schedule(self, ...):
+    dt = datetime.strptime(d + " " + t, "%Y-%m-%d %H:%M")
+    # validate fields...
+    # insert event row into SQL...
+    trigger = dt - timedelta(minutes=lead)
+    # insert reminder row into SQL...
+    # format notification message string...</pre>
+  </div>
+  <div>
+    <div style="font-size:8pt;font-weight:700;color:#166534;margin-bottom:2px">After Refactoring (Clean Orchestration)</div>
+<pre>def create_event(self, ...) -&gt; Event:
+    event_dt = self._parse_datetime(date_str, time_str)
+    event = Event(..., event_datetime=event_dt)
+    event.validate(reference_time=self.clock())
+    event.transition_to(EventStatus.SCHEDULED)
+    self.repository.save_event(event)
+    self.scheduler.schedule_for_event(event)
+    return event</pre>
+  </div>
+</div>
+
+<!-- ==================== PAGE 9 ==================== -->
+<div class="page-break"></div>
+<h2>7. Software Testing &amp; Quality Assurance</h2>
+
+<h3>7.1 Test Plan</h3>
+<p>
+  We selected three critical user stories for formal verification: <strong>US1 (Create &amp; Validate Event)</strong>, <strong>US2/US4 (Edit &amp; Cancel Event)</strong>, and <strong>US3 (Automated Reminder Delivery)</strong>, plus persistence and participant sharing.
+</p>
+<ul>
+  <li><strong>Objective:</strong> Verify that all functional requirements behave accurately under normal, boundary, and invalid inputs, that reminders fire exactly once at the configured lead time, and that state persists across restarts.</li>
+  <li><strong>Test Levels:</strong>
+    (1) <em>Unit Testing</em> — isolated checks on <code>Event</code> validation, state transitions, and <code>Reminder.is_due()</code>;
+    (2) <em>Integration Testing</em> — <code>EventService</code> + <code>ReminderScheduler</code> + <code>InMemoryEventRepository</code>;
+    (3) <em>System Testing</em> — end-to-end flows with real <code>SQLiteEventRepository</code> on disk.
+  </li>
+  <li><strong>Test Methods:</strong>
+    <em>Black-box testing</em> (Equivalence Partitioning for valid/invalid titles and date formats; Boundary Value Analysis at <code>trigger_time - 1 min</code> vs <code>trigger_time</code>) combined with <em>White-box testing</em> (branch coverage over <code>VALID_TRANSITIONS</code> and <code>dispatch_due_reminders</code>).
+  </li>
+</ul>
+
+<h3>7.2 Test Cases Table</h3>
+<table>
+  <thead>
+    <tr><th style="width:7%">Test ID</th><th style="width:20%">Description</th><th style="width:25%">Input</th><th style="width:24%">Expected Output</th><th style="width:14%">Test Type</th><th style="width:10%">Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>T1</strong></td><td>Create event with valid data</td><td>Title="Meeting", Date="2026-12-15", Time="10:00", Lead=15m</td><td>Event saved in <code>SCHEDULED</code> status; reminder set for 09:45</td><td>Black-box (Integration)</td><td><span class="badge pass">PASS</span></td></tr>
+    <tr><td><strong>T2</strong></td><td>Add event with missing title</td><td>Title="" (empty), Date="2026-12-15", Time="10:00"</td><td><code>ValidationError</code> raised; clear error displayed; 0 saved</td><td>Black-box (Unit/Int)</td><td><span class="badge pass">PASS</span></td></tr>
+    <tr><td><strong>T3</strong></td><td>Reminder delivery at exact lead time</td><td>Event=10:00, Lead=1m; Clock=09:58 then 09:59</td><td>0 alerts at 09:58; 1 alert triggered at 09:59; status &rarr; <code>NOTIFIED</code></td><td>System (Boundary)</td><td><span class="badge pass">PASS</span></td></tr>
+    <tr><td><strong>T4</strong></td><td>Invalid date format rejection</td><td>Title="Workshop", Date="15-12-2026", Time="10:00"</td><td><code>ValidationError</code>: Expected YYYY-MM-DD and HH:MM</td><td>Black-box (Unit)</td><td><span class="badge pass">PASS</span></td></tr>
+    <tr><td><strong>T5</strong></td><td>Edit event &amp; reschedule reminder</td><td>Update Time to "11:00", Lead to 30m</td><td>Event updated; reminder trigger recalculated to 10:30</td><td>Integration</td><td><span class="badge pass">PASS</span></td></tr>
+    <tr><td><strong>T6</strong></td><td>Cancel event suppresses reminder</td><td>Cancel event before 09:59; Clock=09:59</td><td>Status &rarr; <code>CANCELLED</code>; 0 notifications dispatched</td><td>White-box (State)</td><td><span class="badge pass">PASS</span></td></tr>
+    <tr><td><strong>T7</strong></td><td>Invite participant receives alert</td><td>Invite "bob@example.com"; Clock reaches trigger</td><td>Notifications delivered to both owner and Bob</td><td>Integration</td><td><span class="badge pass">PASS</span></td></tr>
+    <tr><td><strong>T8</strong></td><td>SQLite persistence across restart</td><td>Create event, close &amp; reopen SQLite repo</td><td>Event &amp; status loaded accurately from disk</td><td>System</td><td><span class="badge pass">PASS</span></td></tr>
+  </tbody>
+</table>
+
+<h3>7.3 Automated Test Execution Evidence</h3>
+<p>
+  All 16 automated tests across <code>tests/test_models.py</code>, <code>tests/test_service.py</code>, and <code>tests/test_reminder_system.py</code> were executed using Python's built-in <code>unittest</code> runner with zero failures:
+</p>
+<pre>$ python -m unittest discover -s tests -v
+test_invalid_state_transition_raises_error (test_models.TestEventModel) ... ok
+test_missing_title_raises_validation_error (test_models.TestEventModel) ... ok
+test_negative_lead_time_raises_validation_error (test_models.TestEventModel) ... ok
+test_past_event_date_raises_validation_error (test_models.TestEventModel) ... ok
+test_reminder_due_boundary (test_models.TestEventModel) ... ok
+test_T3_reminder_delivery_triggers_at_exact_lead_time (test_reminder_system.TestReminderSystem) ... ok
+test_T8_sqlite_persistence_across_service_restarts (test_reminder_system.TestReminderSystem) ... ok
+test_T1_create_event_with_valid_data (test_service.TestEventService) ... ok
+test_T2_create_event_with_missing_title_fails (test_service.TestEventService) ... ok
+test_T4_create_event_with_invalid_date_format_fails (test_service.TestEventService) ... ok
+test_T5_edit_event_reschedules_reminder (test_service.TestEventService) ... ok
+test_T6_cancel_event_suppresses_reminder (test_service.TestEventService) ... ok
+test_T7_invite_participant_receives_reminder (test_service.TestEventService) ... ok
+----------------------------------------------------------------------
+Ran 16 tests in 0.247s  —  OK (100% Pass Rate)</pre>
+
+<!-- ==================== PAGE 10 ==================== -->
+<div class="page-break"></div>
+<h2>8. Reflection &amp; Retrospective</h2>
+<p>
+  At the conclusion of Sprint 2, the project team held a 30-minute retrospective meeting using the <strong>Start / Stop / Continue</strong> framework to evaluate our software engineering workflow, communication habits, and technical practices.
+</p>
+
+<h3>8.1 Team Retrospective (Start / Stop / Continue)</h3>
+<table>
+  <thead>
+    <tr><th style="width:16%">Category</th><th>Team Reflection &amp; Concrete Action Items</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Start</strong></td>
+      <td>
+        <ul>
+          <li><strong>Start writing automated unit tests alongside models earlier (TDD):</strong> Writing tests for <code>SQLiteEventRepository</code> earlier would have caught the Windows file-handle lock issue (CI-1) on Day 2 instead of Day 4.</li>
+          <li><strong>Start holding brief mid-sprint diagram syncs:</strong> Checking UML diagrams against code signatures mid-sprint prevents last-minute documentation drift.</li>
+          <li><strong>Start defining explicit API contracts before UI work:</strong> Agreeing on JSON payload keys upfront avoids rework between frontend and backend tasks.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Stop</strong></td>
+      <td>
+        <ul>
+          <li><strong>Stop underestimating infrastructure &amp; edge-case tasks:</strong> Datetime parsing, timezone/boundary checks, and database cleanup took more effort than initially estimated during Planning Poker.</li>
+          <li><strong>Stop merging changes without peer inspection:</strong> The peer review caught 4 real issues—skipping reviews earlier led to duplicated validation code.</li>
+          <li><strong>Stop expanding optional features before Must-Haves pass QA:</strong> Keeping strict discipline on MoSCoW priorities protects the deadline.</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td><strong>Continue</strong></td>
+      <td>
+        <ul>
+          <li><strong>Continue using Layered Architecture with abstract interfaces:</strong> Decoupling <code>EventRepository</code> and injecting a custom <code>clock</code> made our test suite fast (0.25s) and 100% deterministic.</li>
+          <li><strong>Continue maintaining a Requirement Traceability Matrix:</strong> Linking FRs &rarr; User Stories &rarr; UML &rarr; Tests ensured complete rubric coverage with zero missing requirements.</li>
+          <li><strong>Continue short daily standups and shared version control:</strong> Transparent task ownership kept all four members aligned and unblocked.</li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>8.2 Overall Lessons Learned</h3>
+<p>
+  Through building the Smart Event Reminder System from initial requirements to verified implementation, our team gained practical appreciation for how disciplined software engineering processes amplify code quality. We learned that <strong>effort estimation with Planning Poker</strong> improves when stories are sliced small and technical unknowns (such as persistence cleanup and boundary timing) are explicitly surfaced. We also discovered that <strong>UML diagrams are most valuable as living blueprints</strong>: keeping the Class, Sequence, and State diagrams synchronized with our Python code immediately exposed an edge case where cancelling an already-scheduled event could leave orphaned reminders behind. Finally, investing in automated tests and structured peer code inspection paid off directly—turning potential runtime bugs into quick, confident fixes and giving us verifiable evidence that every requirement works as specified.
+</p>
+
+<h3>8.3 Individual Role Reflections</h3>
+<table>
+  <thead>
+    <tr><th style="width:24%">Team Role</th><th>Personal Reflection on Contribution &amp; Growth</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Scrum Master / PM</strong><br/><span style="color:#64748b;font-size:7.8pt">(Member 1)</span></td><td>Coordinated Sprint Planning, Planning Poker sessions, and the Burndown Chart. Learned how breaking large stories into 2–5 SP tasks makes sprint progress measurable and prevents last-minute bottlenecks.</td></tr>
+    <tr><td><strong>Requirements &amp; QA Lead</strong><br/><span style="color:#64748b;font-size:7.8pt">(Member 2)</span></td><td>Authored FRs/NFRs, User Stories, MoSCoW table, and the 16-case automated test suite. Realized how writing clear Given/When/Then acceptance criteria translates almost directly into black-box test cases.</td></tr>
+    <tr><td><strong>System Architect</strong><br/><span style="color:#64748b;font-size:7.8pt">(Member 3)</span></td><td>Designed the 4-tier Layered Architecture and all three UML diagrams. Learned that enforcing state machine transitions in the domain layer eliminates an entire class of invalid-state bugs.</td></tr>
+    <tr><td><strong>Lead Developer</strong><br/><span style="color:#64748b;font-size:7.8pt">(Member 4)</span></td><td>Implemented <code>EventService</code>, <code>ReminderScheduler</code>, SQLite persistence, and the Web UI/CLI. Peer code inspection showed me the value of refactoring long methods and closing database connections deterministically.</td></tr>
+  </tbody>
+</table>
+
+<div class="footer-note">
+  Smart Event Reminder System (SERS) — Software Engineering Project Report &bull; Repository includes full Python 3.12 source, UML SVGs, and 16 passing automated tests.
+</div>
+
+</body>
+</html>

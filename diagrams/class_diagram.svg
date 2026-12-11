@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 720" width="860" height="720" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="cls-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="impl-tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <polygon points="1,1 11,6 1,11" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="comp-dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="11" markerHeight="8" orient="auto">
+      <polygon points="1,5 7,1 13,5 7,9" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <rect width="860" height="720" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="430" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">UML Class Diagram: Smart Event Reminder System (SERS)</text>
+
+  <!-- Class: User (top-left) -->
+  <g transform="translate(24,48)">
+    <rect width="176" height="122" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <rect width="176" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="88" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">User</text>
+    <line x1="0" y1="88" x2="176" y2="88" stroke="#93c5fd" stroke-width="1"/>
+    <g font-size="10" fill="#1e293b">
+      <text x="8" y="42">+ user_id: str</text>
+      <text x="8" y="55">+ name: str</text>
+      <text x="8" y="68">+ email: str</text>
+      <text x="8" y="81">+ role: str</text>
+      <text x="8" y="106">+ validate(): None</text>
+    </g>
+  </g>
+
+  <!-- Class: Event (top-center) -->
+  <g transform="translate(274,48)">
+    <rect width="236" height="210" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.6"/>
+    <rect width="236" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6"/>
+    <text x="118" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Event</text>
+    <line x1="0" y1="150" x2="236" y2="150" stroke="#93c5fd" stroke-width="1"/>
+    <g font-size="10" fill="#1e293b">
+      <text x="8" y="42">+ event_id: str</text>
+      <text x="8" y="55">+ title: str</text>
+      <text x="8" y="68">+ description: str</text>
+      <text x="8" y="81">+ event_datetime: datetime</text>
+      <text x="8" y="94">+ location: str</text>
+      <text x="8" y="107">+ owner_id: str</text>
+      <text x="8" y="120">+ reminder_minutes_before: int</text>
+      <text x="8" y="133">+ status: EventStatus</text>
+      <text x="8" y="145">+ invitees: List&lt;str&gt;</text>
+      <text x="8" y="165">+ validate(ref_time): None</text>
+      <text x="8" y="178">+ compute_reminder_time(): datetime</text>
+      <text x="8" y="191">+ transition_to(status): None</text>
+      <text x="8" y="204">+ add_invitee(email): None</text>
+    </g>
+  </g>
+
+  <!-- Enum: EventStatus (top-right) -->
+  <g transform="translate(588,48)">
+    <rect width="248" height="96" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <rect width="248" height="32" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4"/>
+    <text x="124" y="13" text-anchor="middle" font-size="9" fill="#475569">&lt;&lt;enumeration&gt;&gt;</text>
+    <text x="124" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">EventStatus</text>
+    <g font-size="10" fill="#334155">
+      <text x="12" y="49">CREATED</text>
+      <text x="12" y="64">SCHEDULED</text>
+      <text x="12" y="79">NOTIFIED</text>
+      <text x="130" y="49">COMPLETED</text>
+      <text x="130" y="64">CANCELLED</text>
+    </g>
+  </g>
+
+  <!-- Class: Reminder (mid-right) -->
+  <g transform="translate(588,166)">
+    <rect width="248" height="122" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <rect width="248" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="124" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Reminder</text>
+    <line x1="0" y1="84" x2="248" y2="84" stroke="#93c5fd" stroke-width="1"/>
+    <g font-size="10" fill="#1e293b">
+      <text x="8" y="42">+ reminder_id: str</text>
+      <text x="8" y="55">+ event_id: str</text>
+      <text x="8" y="68">+ trigger_time: datetime</text>
+      <text x="8" y="80">+ sent: bool</text>
+      <text x="8" y="99">+ is_due(current_time): bool</text>
+      <text x="8" y="113">+ mark_sent(sent_time): None</text>
+    </g>
+  </g>
+
+  <!-- Class: EventService (bottom-left) -->
+  <g transform="translate(24,312)">
+    <rect width="236" height="192" rx="4" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+    <rect width="236" height="26" rx="4" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="118" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#115e59">EventService</text>
+    <line x1="0" y1="68" x2="236" y2="68" stroke="#5eead4" stroke-width="1"/>
+    <g font-size="10" fill="#1e293b">
+      <text x="8" y="42">- repository: EventRepository</text>
+      <text x="8" y="56">- scheduler: ReminderScheduler</text>
+      <text x="8" y="84">+ create_event(...): Event</text>
+      <text x="8" y="98">+ update_event(id, ...): Event</text>
+      <text x="8" y="112">+ cancel_event(id): Event</text>
+      <text x="8" y="126">+ complete_event(id): Event</text>
+      <text x="8" y="140">+ delete_event(id): bool</text>
+      <text x="8" y="154">+ invite_participant(id, email): Event</text>
+      <text x="8" y="168">+ check_and_send_reminders(): List</text>
+      <text x="8" y="182">+ list_notifications(event_id): List</text>
+    </g>
+  </g>
+
+  <!-- Interface: EventRepository (bottom-center) -->
+  <g transform="translate(302,312)">
+    <rect width="232" height="148" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+    <rect width="232" height="32" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="116" y="13" text-anchor="middle" font-size="9" fill="#5b21b6">&lt;&lt;interface&gt;&gt;</text>
+    <text x="116" y="26" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4c1d95">EventRepository</text>
+    <g font-size="10" fill="#1e293b">
+      <text x="8" y="48">+ save_event(event): Event</text>
+      <text x="8" y="61">+ get_event(event_id): Event?</text>
+      <text x="8" y="74">+ list_events(owner_id): List</text>
+      <text x="8" y="87">+ delete_event(event_id): bool</text>
+      <text x="8" y="100">+ save_reminder(rem): Reminder</text>
+      <text x="8" y="113">+ list_pending_reminders(): List</text>
+      <text x="8" y="126">+ save_notification(rec): Record</text>
+      <text x="8" y="139">+ list_notifications(event_id): List</text>
+    </g>
+  </g>
+
+  <!-- Concrete: SQLiteEventRepository (proper 3-compartment class) -->
+  <g transform="translate(302,480)">
+    <rect width="232" height="58" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+    <rect width="232" height="22" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="116" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#4c1d95">SQLiteEventRepository</text>
+    <line x1="0" y1="39" x2="232" y2="39" stroke="#c4b5fd" stroke-width="1"/>
+    <text x="8" y="34" font-size="9.5" fill="#1e293b">- db_path: str</text>
+    <text x="8" y="52" font-size="9.2" fill="#475569">+ save_event(), + get_event(), ...</text>
+  </g>
+
+  <!-- Class: ReminderScheduler (bottom-right) -->
+  <g transform="translate(588,334)">
+    <rect width="248" height="102" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <rect width="248" height="26" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text x="124" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">ReminderScheduler</text>
+    <line x1="0" y1="62" x2="248" y2="62" stroke="#fcd34d" stroke-width="1"/>
+    <g font-size="10" fill="#1e293b">
+      <text x="8" y="42">- repository: EventRepository</text>
+      <text x="8" y="55">- channel: NotificationChannel</text>
+      <text x="8" y="77">+ schedule_for_event(event): Reminder</text>
+      <text x="8" y="92">+ dispatch_due_reminders(now): List</text>
+    </g>
+  </g>
+
+  <!-- Interface: NotificationChannel (2-compartment matching EventRepository) -->
+  <g transform="translate(588,464)">
+    <rect width="248" height="54" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+    <rect width="248" height="30" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.4"/>
+    <text x="124" y="12" text-anchor="middle" font-size="9" fill="#92400e">&lt;&lt;interface&gt;&gt;</text>
+    <text x="124" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">NotificationChannel</text>
+    <text x="8" y="46" font-size="9.5" fill="#1e293b">+ send(recipient, message, sent_at): None</text>
+  </g>
+
+  <!-- Relationships -->
+  <!-- User 1 -- 0..* Event -->
+  <line x1="200" y1="106" x2="274" y2="106" stroke="#334155" stroke-width="1.4"/>
+  <text x="208" y="99" font-size="10" fill="#334155">1</text>
+  <text x="250" y="99" font-size="10" fill="#334155">0..*</text>
+  <text x="237" y="120" text-anchor="middle" font-size="9.5" fill="#475569">owns</text>
+
+  <!-- Event --> EventStatus (dependency) -->
+  <line x1="510" y1="95" x2="586" y2="95" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#cls-arrow)"/>
+
+  <!-- Event 1 *-- 0..* Reminder (composition) -->
+  <line x1="510" y1="204" x2="588" y2="204" stroke="#334155" stroke-width="1.4" marker-start="url(#comp-dia)"/>
+  <text x="526" y="196" font-size="10" fill="#334155">1</text>
+  <text x="562" y="196" font-size="10" fill="#334155">0..*</text>
+
+  <!-- EventService -> Event (dependency) -->
+  <path d="M 142 312 L 142 280 L 356 280 L 356 260" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#cls-arrow)"/>
+  <text x="246" y="274" text-anchor="middle" font-size="9.5" fill="#475569">&lt;&lt;manages&gt;&gt;</text>
+
+  <!-- EventService -> EventRepository (association) -->
+  <line x1="260" y1="366" x2="300" y2="366" stroke="#334155" stroke-width="1.4" marker-end="url(#cls-arrow)"/>
+
+  <!-- EventService -> ReminderScheduler (association, routed below SQLiteEventRepository) -->
+  <path d="M 260 490 L 280 490 L 280 552 L 560 552 L 560 406 L 586 406" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#cls-arrow)"/>
+  <text x="420" y="566" text-anchor="middle" font-size="9.2" fill="#475569">schedules via</text>
+
+  <!-- SQLiteEventRepository ..|> EventRepository (realization) -->
+  <line x1="418" y1="480" x2="418" y2="462" stroke="#334155" stroke-width="1.4" stroke-dasharray="4,3" marker-end="url(#impl-tri)"/>
+
+  <!-- ReminderScheduler -> EventRepository (association) -->
+  <line x1="588" y1="366" x2="536" y2="366" stroke="#334155" stroke-width="1.4" marker-end="url(#cls-arrow)"/>
+
+  <!-- ReminderScheduler -> Reminder (dependency) -->
+  <line x1="712" y1="334" x2="712" y2="290" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#cls-arrow)"/>
+  <text x="720" y="316" font-size="9.2" fill="#475569">&lt;&lt;creates&gt;&gt;</text>
+
+  <!-- ReminderScheduler -> NotificationChannel (association) -->
+  <line x1="712" y1="436" x2="712" y2="462" stroke="#334155" stroke-width="1.4" marker-end="url(#cls-arrow)"/>
+
+  <!-- Sprint 2 additions -->
+  <!-- Class: BackgroundReminderWorker (bottom-left) -->
+  <g transform="translate(24,596)">
+    <rect width="236" height="104" rx="4" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+    <rect width="236" height="26" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text x="118" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">BackgroundReminderWorker</text>
+    <line x1="0" y1="62" x2="236" y2="62" stroke="#fcd34d" stroke-width="1"/>
+    <g font-size="10" fill="#1e293b">
+      <text x="8" y="42">- tick: Callable[[], object]</text>
+      <text x="8" y="55">- interval_seconds: float</text>
+      <text x="8" y="77">+ start(): None</text>
+      <text x="8" y="90">+ stop(timeout): None</text>
+      <text x="120" y="77">+ is_running: bool</text>
+      <text x="120" y="90">+ run_count: int</text>
+    </g>
+  </g>
+
+  <!-- Class: NotificationRecord (bottom-right) -->
+  <g transform="translate(588,596)">
+    <rect width="248" height="104" rx="4" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+    <rect width="248" height="26" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="124" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">NotificationRecord</text>
+    <line x1="0" y1="78" x2="248" y2="78" stroke="#93c5fd" stroke-width="1"/>
+    <g font-size="10" fill="#1e293b">
+      <text x="8" y="42">+ record_id: str</text>
+      <text x="8" y="55">+ event_id: str</text>
+      <text x="8" y="68">+ recipient: str</text>
+      <text x="128" y="42">+ message: str</text>
+      <text x="128" y="55">+ channel: str</text>
+      <text x="128" y="68">+ sent_at: datetime</text>
+      <text x="8" y="94">+ to_dict(): dict</text>
+    </g>
+  </g>
+
+  <!-- BackgroundReminderWorker ..> EventService (periodic invocation) -->
+  <line x1="142" y1="596" x2="142" y2="506" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#cls-arrow)"/>
+  <text x="150" y="582" font-size="9.2" fill="#475569">&lt;&lt;invokes every N s&gt;&gt;</text>
+
+  <!-- ReminderScheduler ..> NotificationRecord (creates log entries) -->
+  <path d="M 836 400 L 848 400 L 848 648 L 838 648" fill="none" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#cls-arrow)"/>
+  <text x="842" y="584" text-anchor="end" font-size="9.2" fill="#475569">&lt;&lt;logs&gt;&gt;</text>
+</svg>
