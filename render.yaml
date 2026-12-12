@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: sers-app
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m sers.server
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SERS_INTERVAL
+        value: "30"
+    # Note: Render Free tier has an ephemeral filesystem (sers.db resets on redeploy/sleep).
+    # If you upgrade to a paid plan, attach a persistent disk at /var/data and add:
+    # disk:
+    #   name: sers-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # and set envVar SERS_DB_PATH=/var/data/sers.db

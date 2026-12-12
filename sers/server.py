@@ -29,6 +29,7 @@ import argparse
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 import queue
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs, urlparse
@@ -890,6 +891,9 @@ def create_handler(
                     self.end_headers()
                     self.wfile.write(body)
                     return
+                if path.rstrip("/") == "/healthz":
+                    self._send_json(HTTPStatus.OK, {"status": "ok"})
+                    return
                 if path.rstrip("/") == "/api/stream":
                     self._stream_sse()
                     return
@@ -1071,6 +1075,9 @@ def build_app(
     db_path: str = "sers.db", interval_seconds: float = 30.0
 ) -> Tuple[EventService, BackgroundReminderWorker, RealtimeEventBus]:
     """Wire repository, scheduler, event bus, service and background worker together."""
+    db_dir = os.path.dirname(db_path)
+    if db_dir:
+        os.makedirs(db_dir, exist_ok=True)
     repo = SQLiteEventRepository(db_path=db_path)
     bus = RealtimeEventBus()
     scheduler = ReminderScheduler(repo, ConsoleNotificationChannel(), event_bus=bus)
@@ -1105,14 +1112,21 @@ def run_server(
 
 
 def main(argv: Optional[List[str]] = None) -> None:
+    default_port = int(os.environ.get("PORT", "8000"))
+    default_host = os.environ.get(
+        "HOST", "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"
+    )
+    default_db = os.environ.get("SERS_DB_PATH", "sers.db")
+    default_interval = float(os.environ.get("SERS_INTERVAL", "30.0"))
+
     parser = argparse.ArgumentParser(prog="sers.server", description="SERS Web UI & REST API")
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8000)
-    parser.add_argument("--db", default="sers.db")
+    parser.add_argument("--host", default=default_host)
+    parser.add_argument("--port", type=int, default=default_port)
+    parser.add_argument("--db", default=default_db)
     parser.add_argument(
         "--interval",
         type=float,
-        default=30.0,
+        default=default_interval,
         help="Seconds between automatic reminder checks (default: 30)",
     )
     parser.add_argument(

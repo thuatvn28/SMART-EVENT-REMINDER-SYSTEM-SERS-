@@ -229,6 +229,11 @@ class TestSmartRestApi(unittest.TestCase):
             self.assertIn("BEGIN:VCALENDAR", ics_body)
             self.assertIn("Họp dự án", ics_body)
 
+        # Health check endpoint (for Render)
+        status, health = self.call_json("GET", "/healthz")
+        self.assertEqual(status, 200)
+        self.assertEqual(health["status"], "ok")
+
         # UI contains SSE stream, Calendar View, Quick Add, Dark Mode
         self.assertIn("EventSource('/api/stream')", INDEX_HTML)
         self.assertIn("renderCalendar", INDEX_HTML)
