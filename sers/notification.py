@@ -1,8 +1,9 @@
 """Notification Service and Reminder Scheduler for SERS.
 
 Handles formatting and dispatching event reminders across pluggable channels,
-records every delivery in a persistent audit log, and provides a background
-worker that checks for due reminders automatically.
+records every delivery in a persistent audit log, broadcasts live alerts to
+connected browser tabs (SSE), and provides a background worker that checks
+for due reminders automatically.
 """
 
 from __future__ import annotations
@@ -10,8 +11,9 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from datetime import datetime
 import logging
+import queue
 import threading
-from typing import Callable, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 
 from .models import Event, EventStatus, NotificationRecord, Reminder
 from .repository import EventRepository
@@ -23,9 +25,39 @@ __all__ = [
     "NotificationChannel",
     "ConsoleNotificationChannel",
     "InMemoryNotificationChannel",
+    "RealtimeEventBus",
     "ReminderScheduler",
     "BackgroundReminderWorker",
 ]
+
+
+class RealtimeEventBus:
+    """Thread-safe in-process pub/sub bus for pushing live SSE alerts to browsers."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._subscribers: List[queue.Queue[Dict[str, Any]]] = []
+
+    def subscribe(self) -> queue.Queue[Dict[str, Any]]:
+        q: queue.Queue[Dict[str, Any]] = queue.Queue(maxsize=64)
+        with self._lock:
+            self._subscribers.append(q)
+        return q
+
+    def unsubscribe(self, q: queue.Queue[Dict[str, Any]]) -> None:
+        with self._lock:
+            if q in self._subscribers:
+                self._subscribers.remove(q)
+
+    def publish(self, event_type: str, payload: Dict[str, Any]) -> None:
+        message = {"type": event_type, "data": payload}
+        with self._lock:
+            subscribers = list(self._subscribers)
+        for q in subscribers:
+            try:
+                q.put_nowait(message)
+            except queue.Full:
+                pass
 
 
 class NotificationChannel(ABC):
@@ -72,21 +104,39 @@ class ReminderScheduler:
     """Checks pending reminders and triggers notifications when due."""
 
     def __init__(
-        self, repository: EventRepository, channel: NotificationChannel
+        self,
+        repository: EventRepository,
+        channel: NotificationChannel,
+        event_bus: Optional[RealtimeEventBus] = None,
     ) -> None:
         self.repository = repository
         self.channel = channel
+        self.event_bus = event_bus
         # Serialises dispatch so the background worker and a manual
         # "check now" request can never send the same reminder twice.
         self._dispatch_lock = threading.Lock()
 
     def schedule_for_event(self, event: Event) -> Reminder:
-        """Create and persist a reminder for a scheduled event."""
+        """Create and persist reminder(s) for all configured offsets of an event."""
         self.repository.delete_reminders_for_event(event.event_id)
+        created: List[Reminder] = []
+        for lead_minutes, trigger_time in event.compute_reminder_times():
+            reminder = Reminder(
+                event_id=event.event_id,
+                trigger_time=trigger_time,
+                lead_minutes=lead_minutes,
+            )
+            created.append(self.repository.save_reminder(reminder))
+        return created[0]
+
+    def schedule_snooze(
+        self, event: Event, trigger_time: datetime, snooze_minutes: int
+    ) -> Reminder:
+        """Schedule an additional snoozed reminder for an active event."""
         reminder = Reminder(
             event_id=event.event_id,
-            trigger_time=event.compute_reminder_time(),
-            lead_minutes=event.reminder_minutes_before,
+            trigger_time=trigger_time,
+            lead_minutes=snooze_minutes,
         )
         return self.repository.save_reminder(reminder)
 
@@ -103,7 +153,10 @@ class ReminderScheduler:
                 continue
 
             event = self.repository.get_event(reminder.event_id)
-            if event is None or event.status != EventStatus.SCHEDULED:
+            if event is None or event.status not in {
+                EventStatus.SCHEDULED,
+                EventStatus.NOTIFIED,
+            }:
                 continue
 
             message = self._format_message(event)
@@ -123,8 +176,25 @@ class ReminderScheduler:
             reminder.mark_sent(current_time)
             self.repository.save_reminder(reminder)
 
-            event.transition_to(EventStatus.NOTIFIED)
-            self.repository.save_event(event)
+            if event.status == EventStatus.SCHEDULED:
+                event.transition_to(EventStatus.NOTIFIED)
+                self.repository.save_event(event)
+
+            if self.event_bus is not None:
+                self.event_bus.publish(
+                    "reminder",
+                    {
+                        "event_id": event.event_id,
+                        "title": event.title,
+                        "date": event.event_datetime.strftime("%Y-%m-%d"),
+                        "time": event.event_datetime.strftime("%H:%M"),
+                        "location": event.location,
+                        "priority": event.priority,
+                        "category": event.category,
+                        "message": message,
+                        "sent_at": current_time.isoformat(timespec="seconds"),
+                    },
+                )
             dispatched.append(reminder)
 
         return dispatched

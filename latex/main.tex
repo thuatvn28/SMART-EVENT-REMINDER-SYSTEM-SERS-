@@ -106,7 +106,7 @@
 \urlstyle{tt}
 \hypersetup{
   pdftitle={Mini Software Engineering Project - Smart Event Reminder System (SERS)},
-  pdfauthor={Võ Lưu Thiên Phú; Trần Minh Thuật; Trần Quốc Trung},
+  pdfauthor={Hoàng Minh Hải; Võ Lưu Thiên Phú; Trần Minh Thuật; Trần Quốc Trung},
   pdfsubject={Công nghệ phần mềm - Mini Software Engineering Project},
   pdfkeywords={SERS, Scrum, UML, Layered Architecture, Clean Code, Testing, Software Engineering}
 }
@@ -170,6 +170,8 @@
         \begin{tabular}{|p{5.5cm}|c|}
             \hline
             \textbf{Sinh viên thực hiện} & \textbf{MSSV}\\
+            \hline
+            Hoàng Minh Hải & 2410898\\
             \hline
             Trần Minh Thuật & 2413393\\
             \hline
@@ -807,7 +809,9 @@ Qua dự án Smart Event Reminder System, nhóm nhận thức rõ rằng quy tr�
 \addlinespace
 \textbf{Trần Quốc Trung} (2413715)\\ \emph{System Architect \& UML} & Thiết kế kiến trúc 4 tầng và vẽ 3 sơ đồ UML đồng bộ với mã nguồn. Nhận thấy việc đóng gói máy trạng thái ngay trong Domain Layer giúp loại bỏ sớm nhiều lỗi logic.\\
 \addlinespace
-\textbf{Võ Lưu Thiên Phú} (2412693)\\ \emph{Lead Developer \& QA} & Cài đặt gói \code{sers/}, SQLite repository, luồng nhắc nền, nhật ký thông báo, Web UI/CLI và bộ 23 test tự động \code{unittest}. Qua peer review rút ra giá trị thiết thực của việc refactoring, bảo mật XSS và đồng bộ đa luồng.\\
+\textbf{Võ Lưu Thiên Phú} (2412693)\\ \emph{Lead Developer} & Cài đặt lõi nghiệp vụ gói \code{sers/}, luồng nhắc nền \code{BackgroundReminderWorker}, Web UI chống XSS và tái cấu trúc mã nguồn. Qua peer review rút ra giá trị thiết thực của việc refactoring và đồng bộ đa luồng.\\
+\addlinespace
+\textbf{Hoàng Minh Hải} (2410898)\\ \emph{Backend Developer \& QA} & Triển khai tầng lưu trữ \code{SQLiteEventRepository} (kèm bảng \code{notification\_log}), mở rộng REST API/CLI, thực hiện Peer Code Inspection và xây dựng bộ 23 ca kiểm thử tự động \code{unittest} (T1--T11). Rút ra bài học về tầm quan trọng của kiểm thử biên và quản lý tài nguyên CSDL.\\
 \bottomrule
 \end{tabularx}
 \end{table}

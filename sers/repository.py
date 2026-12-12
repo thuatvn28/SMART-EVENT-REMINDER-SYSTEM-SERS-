@@ -151,7 +151,12 @@ class SQLiteEventRepository(EventRepository):
                     reminder_minutes_before INTEGER NOT NULL,
                     status TEXT NOT NULL,
                     invitees_json TEXT NOT NULL,
-                    created_at TEXT NOT NULL
+                    created_at TEXT NOT NULL,
+                    duration_minutes INTEGER NOT NULL DEFAULT 60,
+                    priority TEXT NOT NULL DEFAULT 'MEDIUM',
+                    category TEXT NOT NULL DEFAULT 'General',
+                    recurrence TEXT NOT NULL DEFAULT 'NONE',
+                    reminder_offsets_json TEXT NOT NULL DEFAULT '[]'
                 );
                 CREATE TABLE IF NOT EXISTS reminders (
                     reminder_id TEXT PRIMARY KEY,
@@ -171,8 +176,28 @@ class SQLiteEventRepository(EventRepository):
                 );
                 """
             )
+            # Safe schema migration for databases created before the smart-features update.
+            existing_cols = {
+                row["name"]
+                for row in conn.execute("PRAGMA table_info(events)").fetchall()
+            }
+            migrations = [
+                ("duration_minutes", "INTEGER NOT NULL DEFAULT 60"),
+                ("priority", "TEXT NOT NULL DEFAULT 'MEDIUM'"),
+                ("category", "TEXT NOT NULL DEFAULT 'General'"),
+                ("recurrence", "TEXT NOT NULL DEFAULT 'NONE'"),
+                ("reminder_offsets_json", "TEXT NOT NULL DEFAULT '[]'"),
+            ]
+            for col_name, col_def in migrations:
+                if col_name not in existing_cols:
+                    conn.execute(
+                        f"ALTER TABLE events ADD COLUMN {col_name} {col_def}"
+                    )
 
     def _row_to_event(self, row: sqlite3.Row) -> Event:
+        keys = set(row.keys())
+        raw_offsets = row["reminder_offsets_json"] if "reminder_offsets_json" in keys else "[]"
+        offsets = json.loads(raw_offsets) if raw_offsets else []
         return Event(
             event_id=row["event_id"],
             title=row["title"],
@@ -184,6 +209,11 @@ class SQLiteEventRepository(EventRepository):
             status=EventStatus(row["status"]),
             invitees=json.loads(row["invitees_json"]),
             created_at=datetime.fromisoformat(row["created_at"]),
+            duration_minutes=row["duration_minutes"] if "duration_minutes" in keys else 60,
+            priority=row["priority"] if "priority" in keys else "MEDIUM",
+            category=row["category"] if "category" in keys else "General",
+            recurrence=row["recurrence"] if "recurrence" in keys else "NONE",
+            reminder_offsets=offsets,
         )
 
     def _row_to_reminder(self, row: sqlite3.Row) -> Reminder:
@@ -202,8 +232,9 @@ class SQLiteEventRepository(EventRepository):
                 """
                 INSERT OR REPLACE INTO events (
                     event_id, title, description, event_datetime, location,
-                    owner_id, reminder_minutes_before, status, invitees_json, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    owner_id, reminder_minutes_before, status, invitees_json, created_at,
+                    duration_minutes, priority, category, recurrence, reminder_offsets_json
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (
                     event.event_id,
@@ -216,6 +247,11 @@ class SQLiteEventRepository(EventRepository):
                     event.status.value,
                     json.dumps(event.invitees),
                     event.created_at.isoformat(),
+                    event.duration_minutes,
+                    event.priority,
+                    event.category,
+                    event.recurrence,
+                    json.dumps(event.reminder_offsets),
                 ),
             )
         return event

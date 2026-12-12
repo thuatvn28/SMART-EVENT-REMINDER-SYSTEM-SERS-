@@ -10,10 +10,12 @@ from .notification import (
     ConsoleNotificationChannel,
     InMemoryNotificationChannel,
     NotificationChannel,
+    RealtimeEventBus,
     ReminderScheduler,
 )
 from .repository import EventRepository, InMemoryEventRepository, SQLiteEventRepository
 from .service import EventService
+from .smart import export_events_ics, parse_quick_add
 
 __all__ = [
     "Event",
@@ -28,7 +30,10 @@ __all__ = [
     "ConsoleNotificationChannel",
     "InMemoryNotificationChannel",
     "ReminderScheduler",
+    "RealtimeEventBus",
     "BackgroundReminderWorker",
     "NotificationRecord",
     "EventService",
+    "parse_quick_add",
+    "export_events_ics",
 ]
